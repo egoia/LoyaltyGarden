@@ -2,10 +2,10 @@ const pg = require('pg');
 
 function Visiteur () {
     const pool = new pg.Pool({
-        user: 'melissa',// a recup jsp 
+        user: 'egoia',// a recup jsp 
         host: 'localhost',// ouh..
         database: 'loyalty_garden',
-        password: 'lala',// hh
+        password: 'postgres',// hh
         port: 5432
     });
 

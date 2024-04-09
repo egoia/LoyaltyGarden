@@ -1,5 +1,6 @@
 const v = require('./Visiteur');
 
+
 async function run() {
 
     await v.connect();
@@ -14,11 +15,12 @@ async function run() {
         res.sendFile("accueil.html", {root: 'public/accueil'});
     });
 
-    server.post("/loyalty-garden/inscription", async function(req, res, next){
+    server.get("/loyalty-garden/inscription", async function(req, res, next){
         res.sendFile("inscription.html", {root: 'public/inscription'});
     });
 
-    server.post("/loyalty-garden/connexion", async function(req, res, next){
+    server.get("/loyalty-garden/connexion", async function(req, res, next){
+        console.log('lalalalalalla');
         res.sendFile("connexion.html", {root: 'public/connexion'});
     });
 
