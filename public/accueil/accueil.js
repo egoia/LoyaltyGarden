@@ -2,12 +2,11 @@
 $(document).ready (function () {
 
     $("#connexion").click(function() {
-        console.log('connexion');
-        $.get('/loyalty-garden/connexion');
+        window.location.href = '/loyalty-garden/connexion';
     });
 
     $("#inscription").click(function() {
-        $.get('/loyalty-garden/inscription');
+        window.location.href = '/loyalty-garden/inscription';
     });
 
 });

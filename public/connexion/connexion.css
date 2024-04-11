@@ -16,7 +16,7 @@ form input, #send, select {
     right: 0%;
 }
 
-#nom, #prenom, #date, #mdp, #cmdp {
+#mdp, #email {
     border-color : rgb(253, 8, 8);
 }
 
@@ -33,4 +33,8 @@ label, #reset {
 
 #amdp {
     right : 23%;
+}
+
+#connecte, p {
+    display: none;
 }

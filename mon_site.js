@@ -1,5 +1,12 @@
 const v = require('./Visiteur');
-
+const express = require('express');
+const app = express(); 
+/* inclure les en-têtes CORS nécessaires dans 
+ses répnonses HTTP pour autoriser les requêtes cross-origin*/
+const cors = require('cors');
+app.use(cors({
+    origin: 'https://127.0.0.1:8080'
+}));
 
 async function run() {
 
@@ -19,8 +26,36 @@ async function run() {
         res.sendFile("inscription.html", {root: 'public/inscription'});
     });
 
+    server.post("/loyalty-garden/connexion", async function(req, res, next){
+        let email = req.body.email;
+        let mdp = req.body.mdp;
+        if(await v.connexion(email, mdp)) {
+            res.json(true);
+        }
+        else {
+            res.json(false);
+        }
+    });
+
+    server.get("/loyalty-garden/inscription", async function(req, res, next){
+        res.sendFile("inscription.html", {root: 'public/inscription'});
+    });
+
+    server.post("/loyalty-garden/inscription", async function(req, res, next){
+        let nom = req.body.nom;
+        let prenom = req.body.prenom;
+        let mdp = req.body.mdp;
+        let email = req.body.email;
+        let naissance = req.body.naissance;
+        if(await v.inscription(nom, prenom, mdp, email, naissance)){
+            res.json(true);
+        }
+        else {
+            res.json(false);
+        }
+    });
+
     server.get("/loyalty-garden/connexion", async function(req, res, next){
-        console.log('lalalalalalla');
         res.sendFile("connexion.html", {root: 'public/connexion'});
     });
 

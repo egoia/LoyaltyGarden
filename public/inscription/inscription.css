@@ -31,6 +31,10 @@ label, #reset {
     right : 14%;
 }
 
+#inscrit, p {
+    display: none;
+}
+
 #amdp {
     right : 23%;
 }
