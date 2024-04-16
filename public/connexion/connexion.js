@@ -34,6 +34,7 @@ $(document).ready (function () {
             email: email
             }, function(data) {
                 if(data) {
+                    $("p").css("display","none");
                     $("#non_connecte").css("display","none");
                     $("#connecte").css("display","block");
                 }
