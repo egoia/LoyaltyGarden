@@ -3,10 +3,10 @@ const bcrypt = require('bcrypt')
 
 function Visiteur () {
     const pool = new pg.Pool({
-        user: 'melissa',// a recup jsp 
+        user: 'loyalty_garden',// a recup jsp 
         host: 'localhost',// ouh..
         database: 'loyalty_garden',
-        password: 'lala',// hh
+        password: 'loyalty_garden',// hh
         port: 5432
     });
 
@@ -78,6 +78,25 @@ function Visiteur () {
             console.log("Une erreur est survenue.", err);
             return null;
         }
+    }
+
+    this.plantes = async function(){
+        let res = await v.query('SELECT nom, prix, photo from produits WHERE categorie = \'plante\'');
+        return res.rows;
+    }
+
+    this.pots = async function(){
+        let res = await v.query('SELECT nom, prix, photo from produits WHERE categorie = \'pot\'');
+        return res.rows;
+    }
+
+    this.bouquets = async function(){
+        let res = await v.query('SELECT nom, prix, photo from produits WHERE categorie = \'bouquet\'');
+        return res.rows;
+    }
+
+    this.populaires = async function(){
+        return (await v.query('SELECT nom, prix, photo from produits where NOT categorie=\'pot\' order by achats DESC LIMIT 5')).rows;
     }
 
 }

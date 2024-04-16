@@ -15,6 +15,7 @@ async function run() {
     const server = new express();
     server.use(express.json());
     server.use(express.urlencoded({extended:true}));
+    server.set('views', 'public');
     server.use(express.static('public'));
     server.use(cors({
         origin: 'https://127.0.0.1:8080'
@@ -107,6 +108,16 @@ async function run() {
     server.post("/loyalty-garden/deconnexion", async function(req, res) {
         connecte = false;
         gerante = false;
+    });
+
+    server.get("/loyalty-garden/shopping", async function(req, res, next){
+        let data = {
+            pots : await v.pots(),
+            plantes : await v.plantes(),
+            bouquets : await v.bouquets(),
+            populaires : await v.populaires()
+        }
+        res.render('shopping/shopping.ejs', data);
     });
 
     server.listen(PORT, () => {
