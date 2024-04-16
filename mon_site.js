@@ -15,6 +15,7 @@ async function run() {
     const express = require("express");
     const server = new express();
     server.use(express.urlencoded({extended:true}));
+    server.set('views', 'public');
     server.use(express.static('public'));
     const PORT = 8080;
 
@@ -57,6 +58,16 @@ async function run() {
 
     server.get("/loyalty-garden/connexion", async function(req, res, next){
         res.sendFile("connexion.html", {root: 'public/connexion'});
+    });
+
+    server.get("/loyalty-garden/shopping", async function(req, res, next){
+        let data = {
+            pots : await v.pots(),
+            plantes : await v.plantes(),
+            bouquets : await v.bouquets(),
+            populaires : await v.populaires()
+        }
+        res.render('shopping/shopping.ejs', data);
     });
 
     server.listen(PORT, () => {
