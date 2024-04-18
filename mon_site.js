@@ -18,7 +18,7 @@ async function run() {
     server.set('views', 'public');
     server.use(express.static('public'));
     server.use(cors({
-        origin: 'https://127.0.0.1:8080'
+        origin: 'https://loclahost:8080'
     }));
     const PORT = 8080;
 
@@ -42,7 +42,7 @@ async function run() {
             res.sendFile("connexion_gerante.html", {root: 'public/gerante'});
         }
         else if(gerante) {
-            res.redirect("/loyalty-garden/gerante");
+            res.sendFile("gerante.html", {root: 'public/gerante'});
         }
         else {
             res.redirect("/loyalty-garden/shopping");
@@ -50,6 +50,7 @@ async function run() {
     });
 
     server.post("/loyalty-garden/gerante", async function(req, res, next) {
+        console.log("lalalaalallalalalalalal");
         let bool = req.body.mdp === mot_de_passe;
         if (bool) {
             gerante = true;

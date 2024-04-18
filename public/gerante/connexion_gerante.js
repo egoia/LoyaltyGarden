@@ -22,13 +22,15 @@ $(document).ready (function () {
     });
 
     $("#send").on ("click", function(event) {
+        console.log("SEND lalala");
         event.preventDefault();
         let mdp = $("#mdp").val();
-        $.post("http://127.0.0.1:8080/loyalty-garden/gerante", {mdp : mdp}, 
+        $.post("http://localhost:8080/loyalty-garden/gerante", {mdp : mdp}, 
             function(data) {
+                console.log("callback post send");
                 if(data) {
                     $("p").css("display","none");
-                    window.location.href = '/loyalty-garden/gerante';
+                    window.location.href = '/loyalty-garden/gerante/';
                 }
                 else {
                     $("p").css("display","block");

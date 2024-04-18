@@ -1,9 +1,16 @@
 body{
     height:2500;
+    
+    overflow-x: hidden;
+}
+
+#fond{
+    width: auto;
 }
 
 .presentoir-conteneur{
     height: 405px;
+    margin-left: 0%;
     position: absolute;
 }
 
@@ -31,6 +38,7 @@ body{
     border-radius: 10px;
     overflow-x: auto;
     left: 50%;
+    margin-left: 0%;
     bottom:0%;
     transform: translate(-50%,0%);
 }
@@ -47,11 +55,13 @@ body{
     position: relative;
     top:50%;
     transform: translate(0%, -50%);
-    margin-left: 10px;
+    margin-right: 5px;
+    margin-left: 5px;
     margin-top: 10px;
     margin-bottom: 10px;
     border-radius: 10px;
 }
+
 #image{
     position: absolute;
     width: 100%;

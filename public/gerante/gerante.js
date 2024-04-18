@@ -3,7 +3,7 @@ $(document).ready (function () {
     $("#deconnexion").click(function() {
         $("#connecte").css("display","none");
         $("#non_connecte").css("display","block");
-        $.get("http://127.0.0.1:8080/loyalty-garden/deconnexion", {}, 
+        $.get("http://localhost:8080/loyalty-garden/deconnexion", {}, 
             function(data) {
                 if(data) window.location.reload();
             });
@@ -25,7 +25,7 @@ $(document).ready (function () {
         nom = mots[1];
         }
 
-        $.get("http://127.0.0.1:8080/loyalty-garden/gerante/search", 
+        $.get("http://localhost:8080/loyalty-garden/gerante/search", 
             {prenom : prenom, nom : nom},
             function(data) {
                 $("#results").html("");

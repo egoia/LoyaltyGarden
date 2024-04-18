@@ -6,6 +6,7 @@ CREATE DATABASE loyalty_garden;
 
 DROP TABLE IF EXISTS inscrits; 
 DROP TABLE IF EXISTS produits;
+DROP TABLE IF EXISTS panier;
 
 CREATE USER loyalty_garden WITH PASSWORD 'loyalty_garden';
 
@@ -32,8 +33,9 @@ CREATE TABLE produits (
 
 CREATE TABLE panier (
     id_client INTEGER REFERENCES inscrits(id),
-    id_produit INTEGER REFERENCES produits(id)
-)
+    id_produit INTEGER REFERENCES produits(id),
+    quantite INTEGER
+);
 
 GRANT ALL PRIVILEGES ON TABLE produits TO loyalty_garden;
 

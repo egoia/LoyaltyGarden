@@ -3,10 +3,10 @@ const bcrypt = require('bcrypt')
 
 function Visiteur () {
     const pool = new pg.Pool({
-        user: 'melissa',//'loyalty_garden',
+        user: 'loyalty_garden',
         host: 'localhost',
         database: 'loyalty_garden',
-        password: 'lala',//'loyalty_garden',
+        password: 'loyalty_garden',
         port: 5432
     });
 
@@ -98,6 +98,11 @@ function Visiteur () {
 
     this.populaires = async function(){
         return (await v.query('SELECT nom, prix, photo from produits where NOT categorie=\'pot\' order by achats DESC LIMIT 5')).rows;
+    }
+
+    this.panier = async function(client){
+        let res = await v.query('SELECT nom, prix, photo from produits WHERE id in (SELECT id_produit FROM panier WHERE id_client=$1');
+        return res.rows;
     }
 
 }
