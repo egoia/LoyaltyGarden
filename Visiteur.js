@@ -3,10 +3,10 @@ const bcrypt = require('bcrypt')
 
 function Visiteur () {
     const pool = new pg.Pool({
-        user: 'loyalty_garden',// a recup jsp 
-        host: 'localhost',// ouh..
+        user: 'melissa',//'loyalty_garden',
+        host: 'localhost',
         database: 'loyalty_garden',
-        password: 'loyalty_garden',// hh
+        password: 'lala',//'loyalty_garden',
         port: 5432
     });
 
@@ -42,7 +42,8 @@ function Visiteur () {
 
     this.connexion = async function(email, mdp) {
         const tab = [];
-        const res = await v.query('SELECT id, mdp FROM inscrits WHERE email LIKE $1', [email]);
+        const email2 = email.toLowerCase();
+        const res = await v.query('SELECT id, mdp FROM inscrits WHERE email LIKE $1', [email2]);
         if (res.rows.length==0) {
             return false;
         }

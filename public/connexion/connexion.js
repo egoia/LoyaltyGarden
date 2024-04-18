@@ -37,6 +37,7 @@ $(document).ready (function () {
                     $("p").css("display","none");
                     $("#non_connecte").css("display","none");
                     $("#connecte").css("display","block");
+                    window.location.href = '/loyalty-garden/shopping';
                 }
                 else {
                     $("p").css("display","block");
