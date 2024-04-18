@@ -8,12 +8,21 @@ $(document).ready (function () {
     $("#nom, #prenom").keyup(function() {
         let valeur = $(this).val();
         valeur = valeur.replace(/[^A-Za-z-]/g, '');
+        if(valeur.length>0){
+            valeur = valeur[0].toUpperCase() 
+                    + valeur.substring(1).toLowerCase();
+        }
         $(this).val(valeur);
         $("#identifiant").val(
             $("#civilite").val()+" "
             +$("#nom").val() + " "
             +$("#prenom").val()
         );
+    });
+
+    $("#email").keyup(function() {
+        let valeur = $(this).val();
+        $(this).val(valeur.toLowerCase());
     });
 
     $("#mdp").keyup(function() {
@@ -46,7 +55,10 @@ $(document).ready (function () {
 
     champs.keyup(function() {
         let ok = true;
+        
+        // vérifier que les champs sont bien remplis
         champs.each(function() {
+
             if($(this).val().trim()==""){
                 ok = false;
                 $(this).css("border-color","red");
@@ -55,6 +67,12 @@ $(document).ready (function () {
                 $(this).css("border-color","black");
             }
         });
+
+        let format_mail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if(!format_mail.test($("#email").val())) {
+            ok = false;
+            $("#email").css("border-color","red");
+        }
 
         if($("#mdp").val().length < 5) {
             ok = false;
@@ -72,7 +90,7 @@ $(document).ready (function () {
    $("#send").on ("click", function(event) {
         event.preventDefault();
         let civilite = $("#civilite").val();
-        let f = (civilite == "Mme") ? "e" : "";
+        let f = (civilite == "Mme") ? "e " : " ";
         let nom = $("#nom").val();
         let prenom = $("#prenom").val(); 
         let mdp = $("#mdp").val();
@@ -84,7 +102,7 @@ $(document).ready (function () {
         let annee = parseInt(dateParts[2]);
         // conversion
         let naissance = annee+"-"+mois+"-"+jour;
-        $.post("http://127.0.0.1:8080/loyalty-garden/inscription", { 
+        $.post("http://127.0.0.1:8080/loyalty-garden/gerante/inscription", { 
             nom: nom,
             prenom: prenom,
             mdp: mdp, 
@@ -92,14 +110,15 @@ $(document).ready (function () {
             naissance: naissance
             }, function(data) {
                 if(data) {
-                    $("#non_inscrit").css("display","none");
-                    $("#inscrit").html("");
-                    $("#inscrit").append("<p>Bienvenu"+f+" parmi nous, "+prenom+" !<br>"+"</p>");
+                    $("#email_existe").css("display","none");
+                    $("#non_inscrit").css("display","none");                    
                     $("#cnx").css("display","block");
                     $("#inscrit").css("display","block");
+                    $("#inscrit").append($("<p>"+civilite+" "+nom+" "+prenom+" a bien été ajouté"+f+" !<br>"+"<p>"));
                 }
                 else {
-                    $("p").css("display","block");
+                    $("#email_existe").css("display","block");
+                    $("#cnx").css("display","block");
                 }
             });
    });

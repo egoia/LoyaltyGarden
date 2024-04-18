@@ -31,7 +31,7 @@ label, #reset {
     right : 14%;
 }
 
-#inscrit, p {
+#inscrit, #email_existe, #cnx {
     display: none;
 }
 

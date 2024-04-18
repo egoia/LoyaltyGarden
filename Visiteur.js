@@ -3,10 +3,10 @@ const bcrypt = require('bcrypt')
 
 function Visiteur () {
     const pool = new pg.Pool({
-        user: 'loyalty_garden',// a recup jsp 
-        host: 'localhost',// ouh..
+        user: 'melissa',//'loyalty_garden',
+        host: 'localhost',
         database: 'loyalty_garden',
-        password: 'loyalty_garden',// hh
+        password: 'lala',//'loyalty_garden',
         port: 5432
     });
 
@@ -29,7 +29,7 @@ function Visiteur () {
     }
 
     this.inscription = async function(nom, prenom, mdp, email, naissance) {
-        // vérifier si le visiteur a déjà un compte
+        // vérifier si le client a déjà un compte
         const res = await v.query('SELECT email FROM inscrits WHERE email LIKE $1', [email]);
         if (res.rows.length!=0) {
             // erreur email existe déjà
@@ -41,11 +41,44 @@ function Visiteur () {
     }
 
     this.connexion = async function(email, mdp) {
-        const res = await v.query('SELECT mdp FROM inscrits WHERE email LIKE $1', [email]);
+        const tab = [];
+        const email2 = email.toLowerCase();
+        const res = await v.query('SELECT id, mdp FROM inscrits WHERE email LIKE $1', [email2]);
         if (res.rows.length==0) {
             return false;
         }
-        return await this.verifier(mdp,res.rows[0].mdp);
+        tab[0] = await this.verifier(mdp,res.rows[0].mdp);
+        tab[1] = res.rows[0].id;
+        return tab;
+    }
+
+    this.recherche = async function(prenom, nom) {
+        let acc = [];
+        let requete = '';
+        let args = [];
+        if(nom.length > 0 && prenom.length > 0) {
+            const nom2 = nom[0].toUpperCase() + nom.substring(1).toLowerCase();
+            const prenom2 = prenom[0].toUpperCase() + prenom.substring(1).toLowerCase();
+            requete = 'SELECT nom, prenom FROM inscrits WHERE (nom LIKE $1 AND prenom LIKE $2) OR (nom LIKE $2 AND prenom LIKE $1) ORDER BY nom';
+            args = [nom2+'%', prenom2+'%'];
+        }
+        else if(prenom.length > 0) {
+            const prenom2 = prenom[0].toUpperCase() + prenom.substring(1).toLowerCase();
+            requete = 'SELECT nom, prenom FROM inscrits WHERE nom LIKE $1 OR prenom LIKE $1 ORDER BY nom';
+            args = [prenom2+'%'];
+        }
+
+        try {
+            const res = await v.query(requete, args);
+            for (let p of res.rows) {
+                acc.push(p);
+            }
+            return acc;
+        }
+        catch (err) {
+            console.log("Une erreur est survenue.", err);
+            return null;
+        }
     }
 
     this.plantes = async function(){

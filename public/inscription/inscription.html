@@ -10,13 +10,10 @@
     <script src="/inscription/inscription.js"></script>
 </head>
 <body>
+    <p id="email_existe"> L'adresse e-mail saisie est déjà utilisée. <br><br>
     <div id="non_inscrit">
     <form>
-        <p id="email_existe"> L'adresse e-mail saisie existe déjà. 
-            <br>Vous avez déjà un compte ? 
-            <a href="" id="cnx">Connectez-vous</a><br><br>
-        </p>
-        <h1>Inscription</h1><br><br>
+        <h1>Ajouter un membre</h1><br><br>
 
         <label for="civilite">Civilité :</label> 
         <select id="civilite">
@@ -33,12 +30,12 @@
         <input type="text" id="prenom" title="Champ obligatoire, veuillez ne pas utiliser de caractères spéciaux" maxlength="20">
 
         <br><br>
-        <label for="identifiant">Vous êtes :</label>
+        <label for="identifiant">Nom complet :</label>
         <input disabled id="identifiant">
 
         <br><br>
         <label for="email">Adresse e-mail :</label>
-        <input type="email" id="email" title="Champ obligatoire">
+        <input type="email" id="email" title="Champ obligatoire, format : test@exemple.com">
 
         <br><br>
         <label for="date">Date de naissance :</label>
@@ -59,7 +56,7 @@
     
         <br><br><br><br>
         <button type="reset" id="reset">Réinitialiser</button>
-        <button type="submit" id="send" disabled>S'inscrire</button>
+        <button type="submit" id="send" disabled>Inscrire</button>
 
     </form>
     </div>

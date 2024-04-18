@@ -5,8 +5,8 @@ $(document).ready (function () {
         window.location.href = '/loyalty-garden/connexion';
     });
 
-    $("#inscription").click(function() {
-        window.location.href = '/loyalty-garden/inscription';
+    $("#connexion_g").click(function() {
+        window.location.href = '/loyalty-garden/gerante';
     });
 
 });
