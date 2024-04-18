@@ -2,18 +2,10 @@ body{
     height:2500;
 }
 
-
-
-
-.presentoire{
-    height:370px;
-    background-color: green;
-    position : absolute;
-    overflow: visible;
-    border-radius: 10px;
-    overflow-x: auto;
+.presentoir-conteneur{
+    height: 405px;
+    position: absolute;
 }
-
 
 #populaires{
     top:400px
@@ -29,6 +21,23 @@ body{
 
 #pots{
     top : 1790px;
+}
+
+
+.presentoire{
+    height:370px;
+    background-color: green;
+    position : absolute;
+    border-radius: 10px;
+    overflow-x: auto;
+    left: 50%;
+    bottom:0%;
+    transform: translate(-50%,0%);
+}
+
+.titre{
+    position: absolute;
+    top:0px;
 }
 
 .produit{
@@ -106,6 +115,3 @@ body{
     }
 }
 
-.titre{
-    position: absolute;
-}

@@ -30,6 +30,11 @@ CREATE TABLE produits (
     achats INTEGER 
 );
 
+CREATE TABLE panier (
+    id_client INTEGER REFERENCES inscrits(id),
+    id_produit INTEGER REFERENCES produits(id)
+)
+
 GRANT ALL PRIVILEGES ON TABLE produits TO loyalty_garden;
 
 GRANT ALL PRIVILEGES ON TABLE inscrits TO loyalty_garden;
