@@ -18,22 +18,25 @@ async function run() {
     server.set('views', 'public');
     server.use(express.static('public'));
     server.use(cors({
-        origin: 'https://127.0.0.1:8080'
+        origin: 'https://localhost:8080'
     }));
     const PORT = 8080;
+
+    const multer = require('multer');
+    const upload = multer({dest : 'uploads/'});
 
     server.get("/loyalty-garden/gerante/search", async function(req, res, next) {
         if(gerante) {
             let prenom = req.query.prenom;
             let nom = req.query.nom;
+            let research;
             if (prenom===undefined || nom===undefined) {
-                res.json([]);
+                research = await v.rechercheMembre("");
             }
             else {
-                let research = await v.recherche(prenom, nom);
-                res.json(research);
+                research = await v.rechercheMembre(prenom, nom);
             }
-            next();
+            res.json(research);
         }
     });
 
@@ -42,7 +45,7 @@ async function run() {
             res.sendFile("connexion_gerante.html", {root: 'public/gerante'});
         }
         else if(gerante) {
-            res.redirect("/loyalty-garden/gerante");
+            res.sendFile("gerante.html", {root: 'public/gerante'});
         }
         else {
             res.redirect("/loyalty-garden/shopping");
@@ -94,7 +97,7 @@ async function run() {
         }
     });
 
-    server.post("/loyalty-garden/gerante/inscription", async function(req, res, next){
+    server.post("/loyalty-garden/gerante/inscription", async function(req, res){
         if(gerante) {
             let nom = req.body.nom;
             let prenom = req.body.prenom;
@@ -107,6 +110,84 @@ async function run() {
             else {
                 res.json(false);
             }
+        }
+    });
+
+    server.get("/loyalty-garden/ajout_article", async function(req, res){
+        if(gerante){
+            res.sendFile("ajout_article.html", {root: 'public/gerante'});
+        }
+        else {
+            res.redirect("/loyalty-garden/shopping")
+        }
+    });
+
+    let vrai_chemin = function(chemin) {
+
+    }
+
+    server.post('/upload', upload.single('file'), (req, res) => {
+        // Récupère le chemin du fichier uploadé
+        const filePath = req.file.originalname;
+        // Définit le nom de fichier pour le téléchargement
+        const destinationPath = '/shopping/produits';
+        // Copie le fichier vers l'emplacement de destination
+        fs.copyFile(filePath, path.join(destinationPath, req.file.originalname), (err) => {
+            if (err) {
+                console.error('Erreur lors du déplacement du fichier :', err);
+                res.status(500).send('Une erreur est survenue lors du déplacement du fichier.');
+            } else {
+                console.log('Fichier déplacé avec succès');
+                res.send('Fichier téléchargé et déplacé avec succès');
+            }
+        });
+    });
+      
+
+    server.post("/loyalty-garden/gerante/ajout_article", async function(req, res){
+        if(gerante) {
+            let nom = req.body.nom;
+            let prix = req.body.prix;
+            let categorie = req.body.categorie;
+            let photo = req.body.photo;
+            if(await v.ajoutProduit(categorie, nom, prix, photo)){
+                res.json(true);
+            }
+            else {
+                res.json(false);
+            }
+        }
+    });
+
+    server.post("/loyalty-garden/suppProduit", async function(req, res) {
+        if(gerante) {
+            res.json(await v.suppProduit(req.body.id));
+        }
+    });
+
+    server.post("/loyalty-garden/suppMembre", async function(req, res) {
+        if(gerante) {
+            res.json(await v.suppMembre(req.body.id));
+        }
+    });
+
+    server.post("/loyalty-garden/modifPoints", async function(req, res){
+        if (gerante) {
+            res.json(await v.modifPoints(+req.body.pts, req.body.id));
+        }
+    });
+
+    server.post("/loyalty-garden/gerante/search2", async function(req, res){
+        if(gerante) {
+            let nom = req.body.nom;
+            let research = [];
+            if (nom===undefined) {
+                research = await v.rechercheProduit("");
+            }
+            else {
+                research = await v.rechercheProduit(nom);
+            }
+            res.json(research);
         }
     });
 

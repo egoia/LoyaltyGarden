@@ -3,10 +3,10 @@ const bcrypt = require('bcrypt')
 
 function Visiteur () {
     const pool = new pg.Pool({
-        user: 'melissa',//'loyalty_garden',
+        user: 'loyalty_garden',
         host: 'localhost',
         database: 'loyalty_garden',
-        password: 'lala',//'loyalty_garden',
+        password: 'loyalty_garden',
         port: 5432
     });
 
@@ -30,20 +30,27 @@ function Visiteur () {
 
     this.inscription = async function(nom, prenom, mdp, email, naissance) {
         // vérifier si le client a déjà un compte
-        const res = await v.query('SELECT email FROM inscrits WHERE email LIKE $1', [email]);
+        const res = await v.query('SELECT email \
+                                   FROM inscrits \
+                                   WHERE email LIKE $1', [email]);
         if (res.rows.length!=0) {
             // erreur email existe déjà
             return false;
         }
         mdp = await this.hachage(mdp);
-        await v.query('INSERT INTO inscrits (nom, prenom, mdp, email, dateNaiss, points) VALUES ($1, $2, $3, $4, $5, $6)', [nom, prenom, mdp, email, naissance, 0]);
+        await v.query('INSERT INTO inscrits \
+                        (nom, prenom, mdp, email, dateNaiss, points) \
+                        VALUES ($1, $2, $3, $4, $5, $6)', 
+                        [nom, prenom, mdp, email, naissance, 0]);
         return true;
     }
 
     this.connexion = async function(email, mdp) {
         const tab = [];
         const email2 = email.toLowerCase();
-        const res = await v.query('SELECT id, mdp FROM inscrits WHERE email LIKE $1', [email2]);
+        const res = await v.query('SELECT id, mdp \
+                                   FROM inscrits \
+                                   WHERE email LIKE $1', [email2]);
         if (res.rows.length==0) {
             return false;
         }
@@ -52,20 +59,30 @@ function Visiteur () {
         return tab;
     }
 
-    this.recherche = async function(prenom, nom) {
+    this.rechercheMembre = async function(prenom, nom) {
         let acc = [];
         let requete = '';
         let args = [];
+        prenom = prenom.trim();
+        nom = nom.trim();
         if(nom.length > 0 && prenom.length > 0) {
             const nom2 = nom[0].toUpperCase() + nom.substring(1).toLowerCase();
             const prenom2 = prenom[0].toUpperCase() + prenom.substring(1).toLowerCase();
-            requete = 'SELECT nom, prenom FROM inscrits WHERE (nom LIKE $1 AND prenom LIKE $2) OR (nom LIKE $2 AND prenom LIKE $1) ORDER BY nom';
+            requete = 'SELECT * FROM inscrits \
+                       WHERE (nom LIKE $1 AND prenom LIKE $2) \
+                       OR (nom LIKE $2 AND prenom LIKE $1) \
+                       ORDER BY nom';
             args = [nom2+'%', prenom2+'%'];
         }
         else if(prenom.length > 0) {
             const prenom2 = prenom[0].toUpperCase() + prenom.substring(1).toLowerCase();
-            requete = 'SELECT nom, prenom FROM inscrits WHERE nom LIKE $1 OR prenom LIKE $1 ORDER BY nom';
+            requete = 'SELECT * FROM inscrits \
+                       WHERE nom LIKE $1 \
+                       OR prenom LIKE $1 ORDER BY nom';
             args = [prenom2+'%'];
+        }
+        else {
+            requete = 'SELECT * FROM inscrits ORDER BY nom';
         }
 
         try {
@@ -78,6 +95,76 @@ function Visiteur () {
         catch (err) {
             console.log("Une erreur est survenue.", err);
             return null;
+        }
+    }
+
+    this.ajoutProduit = async function(categorie, nom, prix, image) {
+        const res = await v.query('SELECT nom FROM produits \
+                                   WHERE nom LIKE $1', [nom]);
+        if (res.rows.length!=0) {
+            // erreur produit existe déjà
+            return false;
+        }
+        await v.query('INSERT INTO produits \
+                       (nom, prix, categorie, photo, achats) \
+                       VALUES ($1, $2, $3, $4, $5)', 
+                       [nom, prix, categorie, image, 0]);
+        return true;
+    }
+
+    this.modifPoints = async function(pts, id) {
+        const points_avant = await v.query('SELECT points \
+                                        FROM inscrits \
+                                        WHERE id=$1', [id]);
+        let new_points = points_avant.rows[0].points+pts;
+        if (new_points < 0) new_points = 0;
+
+        try {
+            await v.query('UPDATE inscrits SET points=$1 WHERE id=$2',[new_points, id]);
+            return true;
+        }
+        catch (err) {
+            console.log("Une erreur est survenue.", err);
+            return false;
+        }
+    }
+
+    this.rechercheProduit = async function(nom) {
+        let acc = [];
+        nom = nom.trim();
+        try {
+            const res = await v.query('SELECT * FROM produits \
+                                       WHERE nom LIKE $1', [nom+'%']);
+            for (let p of res.rows) {
+                acc.push(p);
+            }
+            return acc;
+        }
+        catch (err) {
+            console.log("Une erreur est survenue.", err);
+            return null;
+        }
+    }
+
+    this.suppProduit = async function(id) {
+        try {
+            await v.query('DELETE FROM produits WHERE id=$1', [id]);
+            return true;
+        }
+        catch (err) {
+            console.log("Une erreur est survenue.", err);
+            return false;
+        }
+    }
+
+    this.suppMembre = async function(id) {
+        try {
+            await v.query('DELETE FROM inscrits WHERE id=$1', [id]);
+            return true;
+        }
+        catch (err) {
+            console.log("Une erreur est survenue.", err);
+            return false;
         }
     }
 

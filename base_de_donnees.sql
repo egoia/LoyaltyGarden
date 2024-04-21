@@ -31,8 +31,10 @@ CREATE TABLE produits (
 );
 
 GRANT ALL PRIVILEGES ON TABLE produits TO loyalty_garden;
+GRANT USAGE, SELECT ON SEQUENCE produits_id_seq TO loyalty_garden;
 
 GRANT ALL PRIVILEGES ON TABLE inscrits TO loyalty_garden;
+GRANT USAGE, SELECT ON SEQUENCE inscrits_id_seq TO loyalty_garden;
 
 INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('rosier rose', 1500, 'plante', '/shopping/produits/rosier-rose.jpeg',0);
 INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('rosier rouge', 1500, 'plante', '/shopping/produits/rosier-rouge.jpeg',0);

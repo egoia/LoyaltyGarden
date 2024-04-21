@@ -5,7 +5,7 @@ $(document).ready (function () {
             $("#mdp").attr('type', 'text');
         }
         else {
-            $("#mdp,").attr('type', 'password');
+            $("#mdp").attr('type', 'password');
         }
     });
 
@@ -29,7 +29,7 @@ $(document).ready (function () {
         event.preventDefault();
         let email = $("#email").val();
         let mdp = $("#mdp").val();
-        $.post("http://127.0.0.1:8080/loyalty-garden/connexion", { 
+        $.post("http://localhost:8080/loyalty-garden/connexion", { 
             mdp: mdp, 
             email: email
             }, function(data) {

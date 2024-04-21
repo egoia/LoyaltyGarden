@@ -1,8 +1,7 @@
 $(document).ready (function () {
 
-    $("#cnx").click(function(event) {
-        event.preventDefault();
-        window.location.href = '/loyalty-garden/connexion';
+    $("#retour").click(function(event) {
+        window.location.href = '/loyalty-garden/gerante';
     });
 
     $("#nom, #prenom").keyup(function() {
@@ -102,7 +101,7 @@ $(document).ready (function () {
         let annee = parseInt(dateParts[2]);
         // conversion
         let naissance = annee+"-"+mois+"-"+jour;
-        $.post("http://127.0.0.1:8080/loyalty-garden/gerante/inscription", { 
+        $.post("http://localhost:8080/loyalty-garden/gerante/inscription", { 
             nom: nom,
             prenom: prenom,
             mdp: mdp, 
@@ -114,7 +113,8 @@ $(document).ready (function () {
                     $("#non_inscrit").css("display","none");                    
                     $("#cnx").css("display","block");
                     $("#inscrit").css("display","block");
-                    $("#inscrit").append($("<p>"+civilite+" "+nom+" "+prenom+" a bien été ajouté"+f+" !<br>"+"<p>"));
+                    $("#inscrit").append(civilite+" "+nom+" "+prenom+" \
+                                         a bien été ajouté"+f+" !<br>");
                 }
                 else {
                     $("#email_existe").css("display","block");
