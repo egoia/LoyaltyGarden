@@ -14,7 +14,7 @@ $(document).ready (function () {
     });
 
     $("#article").click(function() {
-        window.location.href = '/loyalty-garden/ajout_article';
+        window.location.href = '/loyalty-garden/gerante/ajout_article';
     });
 
     let supprimerMembre = function(id) {

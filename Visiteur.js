@@ -45,6 +45,22 @@ function Visiteur () {
         return true;
     }
 
+    this.anniversaire = async function(id) {
+        let naissance = await v.query('SELECT datenaiss\
+                                       FROM inscrits\
+                                       WHERE id=$1', [id]);
+        naissance = new Date(naissance.rows[0].datenaiss);
+        let aujourdhui = new Date();
+
+        let mois_naissance = naissance.getMonth()+1;
+        let mois_aujourdhui = aujourdhui.getMonth()+1;
+        let jour_naissance = naissance.getDate();
+        let jour_aujourdhui  = aujourdhui.getDate();
+        
+        return(mois_naissance===mois_aujourdhui
+                && jour_naissance===jour_aujourdhui);
+    }
+
     this.connexion = async function(email, mdp) {
         const tab = [];
         const email2 = email.toLowerCase();
@@ -96,6 +112,14 @@ function Visiteur () {
             console.log("Une erreur est survenue.", err);
             return null;
         }
+    }
+
+    /* fonction pour retourner l'id du dernier produit créé
+        pour pouvoir renommer son image */
+    this.dernier_id = async function() {
+        const last_id = await v.query('SELECT MAX(id)+1 AS id_max\
+                                       FROM produits');
+        return last_id.rows[0].id_max;
     }
 
     this.ajoutProduit = async function(categorie, nom, prix, image) {

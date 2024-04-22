@@ -27,11 +27,11 @@ $(document).ready (function () {
         $.post("http://localhost:8080/loyalty-garden/gerante", {mdp : mdp}, 
             function(data) {
                 if(data) {
-                    $("p").css("display","none");
+                    $("p").hide();
                     window.location.href = '/loyalty-garden/gerante';
                 }
                 else {
-                    $("p").css("display","block");
+                    $("p").show();
                 }
             });
    });

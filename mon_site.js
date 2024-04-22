@@ -22,8 +22,10 @@ async function run() {
     }));
     const PORT = 8080;
 
-    const multer = require('multer');
-    const upload = multer({dest : 'uploads/'});
+    const multer  = require('multer');
+    const path = require('path');
+    const fs = require('fs');
+    const upload = multer({dest : "public/shopping/produits/" });
 
     server.get("/loyalty-garden/gerante/search", async function(req, res, next) {
         if(gerante) {
@@ -113,7 +115,7 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden/ajout_article", async function(req, res){
+    server.get("/loyalty-garden/gerante/ajout_article", async function(req, res){
         if(gerante){
             res.sendFile("ajout_article.html", {root: 'public/gerante'});
         }
@@ -122,40 +124,27 @@ async function run() {
         }
     });
 
-    let vrai_chemin = function(chemin) {
-
-    }
-
-    server.post('/upload', upload.single('file'), (req, res) => {
-        // Récupère le chemin du fichier uploadé
-        const filePath = req.file.originalname;
-        // Définit le nom de fichier pour le téléchargement
-        const destinationPath = '/shopping/produits';
-        // Copie le fichier vers l'emplacement de destination
-        fs.copyFile(filePath, path.join(destinationPath, req.file.originalname), (err) => {
-            if (err) {
-                console.error('Erreur lors du déplacement du fichier :', err);
-                res.status(500).send('Une erreur est survenue lors du déplacement du fichier.');
-            } else {
-                console.log('Fichier déplacé avec succès');
-                res.send('Fichier téléchargé et déplacé avec succès');
-            }
-        });
-    });
-      
-
-    server.post("/loyalty-garden/gerante/ajout_article", async function(req, res){
+    server.post("/loyalty-garden/gerante/ajout_article", upload.single('file'), async function(req, res){
         if(gerante) {
             let nom = req.body.nom;
             let prix = req.body.prix;
             let categorie = req.body.categorie;
-            let photo = req.body.photo;
-            if(await v.ajoutProduit(categorie, nom, prix, photo)){
-                res.json(true);
-            }
-            else {
-                res.json(false);
-            }
+            let photo = "image"+(await v.dernier_id())+".jpeg";
+            photo = "/shopping/produits/"+photo;
+            let new_path = "public/"+photo;
+            let tab = [];
+
+            fs.rename(req.file.path, new_path, (err) => {
+                if(err){
+                    console.error(err);
+                    return;
+                } 
+            });
+
+            tab[0] = await v.ajoutProduit(categorie, nom, prix, photo);
+            tab[1] = photo;
+
+            res.json(tab);
         }
     });
 
