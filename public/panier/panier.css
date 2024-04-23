@@ -2,13 +2,19 @@ header{
     height: 100px;
 }
 
+body {
+    background-image: url('/ressources/fond_fleurs.png');
+    height:2500;
+    overflow-x: hidden;
+}
+
 .produit-panier{
-    background-color: brown;
+    background-color: darkgreen;
     height: 170px;
     position:relative;
     border-radius: 10px;
     margin-bottom: 10px;
-    border-color: brown;
+    border-color: darkgreen;
     border-width: 3px;
     border-style: solid;
 }
@@ -33,6 +39,7 @@ header{
 }
 
 .info{
+    color : white;
     position: absolute;
     right: 0%;
     top: 50%;
@@ -44,6 +51,7 @@ header{
     position: absolute;
     right: 5px;
     bottom: 0px;
+    background-color: red;
 }
 
 .prix{
@@ -78,6 +86,7 @@ header{
 }
 
 .validation{
+    background-color: rgba(215, 200, 188, 0.9);
     position: relative;
     height: 100px;
     border-top: 3px solid;
@@ -90,6 +99,7 @@ header{
     top: 50%;
     transform: translate(0,-50%);
     height: auto;
+    background-color: #2e8b57;
 }
 
 #total-conteneur{
@@ -103,6 +113,8 @@ header{
 }
 
 #total{
+    font-weight : bold;
+    font-size : 20px;
     position: absolute;
     top: 50%;
     transform: translate(0,-50%);
@@ -120,3 +132,21 @@ header{
     display: none;
 }
 
+.valider, .supprimer {
+    border-radius : 12px;
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    text-align: center;
+    font-size: 20px;
+    margin: 4px 2px;
+    opacity: 0.6;
+    transition: 0.3s;
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity : 1;
+}

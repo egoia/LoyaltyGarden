@@ -28,7 +28,7 @@ CREATE TABLE produits (
     nom VARCHAR(255),
     prix INTEGER, 
     categorie categorie,
-    photo VARCHAR(255),
+    photo TEXT,
     achats INTEGER
 );
 

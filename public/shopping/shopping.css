@@ -49,11 +49,13 @@ body{
 
 .titre{
     position: absolute;
+    background-color: rgba(215, 200, 188, 0.9);
     top:0px;
+    color : white;
 }
 
 .produit{
-    background-color: beige;
+    background-color: rgb(220, 237, 196);
     height : auto;
     display: block;
     position: relative;
@@ -97,14 +99,17 @@ body{
     margin-left: 5px;
     position: absolute;
     left: 0%;
+    font-size : 20px;
 }
 
 #prix{
+    font-size : 25px;
     margin-left: 4px;
     position: absolute;
     left: 0%;
     right: auto;
     top: 15px;
+    font-weight: bold;
 }
 
 #choix{
@@ -129,3 +134,26 @@ body{
     }
 }
 
+#deconnexion, #panier, #ajouter {
+    background-color: #2e8b57;
+    border-radius : 12px;
+    border: none;
+    color: white;
+    padding: 10px 10px;
+    text-align: center;
+    font-size: 15px;
+    margin: 4px 2px;
+    opacity: 0.6;
+    transition: 0.3s;
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+select {
+    border-radius: 12px;
+}
+
+#deconnexion:hover, #panier:hover, #ajouter:hover {
+    opacity : 1;
+}

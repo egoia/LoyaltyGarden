@@ -34,13 +34,13 @@ $(document).ready (function () {
             email: email
             }, function(data) {
                 if(data) {
-                    $("p").css("display","none");
-                    $("#non_connecte").css("display","none");
-                    $("#connecte").css("display","block");
+                    $("p").hide();
+                    $("#non_connecte").hide();
+                    $("#connecte").show();
                     window.location.href = '/loyalty-garden/shopping';
                 }
                 else {
-                    $("p").css("display","block");
+                    $("p").show();
                 }
             });
    });

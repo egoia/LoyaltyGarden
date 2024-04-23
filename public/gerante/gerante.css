@@ -59,7 +59,7 @@ input, .bouton {
     position : relative;
 }
 
-button:not(.minus-btn, .plus-btn) {
+.bouton, .supprimer {
     background-color: #2e8b57;
     border: none;
     color: white;
@@ -81,6 +81,7 @@ button:hover {
     border-radius : 12px;
     font-size : 16px;
     opacity : 0.6;
+    padding: 10px 10px;
     background-color: rgb(213, 40, 40);
 }
 

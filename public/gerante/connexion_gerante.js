@@ -29,11 +29,11 @@ $(document).ready (function () {
             function(data) {
                 console.log("callback post send");
                 if(data) {
-                    $("p").css("display","none");
-                    window.location.href = '/loyalty-garden/gerante/';
+                    $("p").hide();
+                    window.location.href = '/loyalty-garden/gerante';
                 }
                 else {
-                    $("p").css("display","block");
+                    $("p").show();
                 }
             });
    });

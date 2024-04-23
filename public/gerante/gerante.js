@@ -14,7 +14,7 @@ $(document).ready (function () {
     });
 
     $("#article").click(function() {
-        window.location.href = '/loyalty-garden/ajout_article';
+        window.location.href = '/loyalty-garden/gerante/ajout_article';
     });
 
     let supprimerMembre = function(id) {
@@ -70,8 +70,8 @@ $(document).ready (function () {
                 $("#results").html("");
                 for (let p of data) {
                     let id = "suppM"+p.id;
-                    let supp = "<div><button class='supprimer' id='\
-                               "+id+"'>Supprimer</button></div>";
+                    let supp = "<div><button class='supprimer' id='"
+                               +id+"'>Supprimer</button></div>";
                     id = "#"+id;
 
                     let moins = "moins"+p.id;
@@ -102,7 +102,7 @@ $(document).ready (function () {
                     $("#results").on("click", plus,function() {
                         modifier_points(+($(nb).val()),p.id);
                     });
-
+                    
                     $(id).click(function() {
                         supprimerMembre(p.id);
                     });

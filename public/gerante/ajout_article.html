@@ -12,7 +12,7 @@
 </head>
 <body>
     <div id="non_ajoute">
-        <form>
+        <form id="form">
             <h1>Ajouter un article</h1>
             <p id="nom_existe"> Un produit avec le même nom existe déjà. <br><br></p>
 
@@ -32,10 +32,8 @@
             <input type="number" name="prix" id="prix" title="Champ obligatoire">
 
             <br><br>
-            <form id="photo" action="/upload" method="post" enctype="multipart/form-data">
-                <label for="file">Image du produit :</label>
-                <input type="file" id="file" name="file" accept=".png, .jpg, .jpeg">
-            </form>
+            <label for="file">Image du produit :</label>
+            <input type="file" id="file" name="file" accept=".png, .jpg, .jpeg">
         
             <br><br><br><br>
             <button type="reset" id="reset">Réinitialiser</button>

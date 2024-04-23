@@ -45,6 +45,22 @@ function Visiteur () {
         return true;
     }
 
+    this.anniversaire = async function(id) {
+        let naissance = await v.query('SELECT datenaiss\
+                                       FROM inscrits\
+                                       WHERE id=$1', [id]);
+        naissance = new Date(naissance.rows[0].datenaiss);
+        let aujourdhui = new Date();
+
+        let mois_naissance = naissance.getMonth()+1;
+        let mois_aujourdhui = aujourdhui.getMonth()+1;
+        let jour_naissance = naissance.getDate();
+        let jour_aujourdhui  = aujourdhui.getDate();
+        
+        return(mois_naissance===mois_aujourdhui
+                && jour_naissance===jour_aujourdhui);
+    }
+
     this.connexion = async function(email, mdp) {
         const tab = [];
         const email2 = email.toLowerCase();
@@ -98,6 +114,14 @@ function Visiteur () {
         }
     }
 
+    /* fonction pour retourner l'id du dernier produit créé
+        pour pouvoir renommer son image */
+    this.dernier_id = async function() {
+        const last_id = await v.query('SELECT MAX(id)+1 AS id_max\
+                                       FROM produits');
+        return last_id.rows[0].id_max;
+    }
+
     this.ajoutProduit = async function(categorie, nom, prix, image) {
         const res = await v.query('SELECT nom FROM produits \
                                    WHERE nom LIKE $1', [nom]);
@@ -113,12 +137,10 @@ function Visiteur () {
     }
 
     this.modifPoints = async function(pts, id) {
-        const points_avant = await v.query('SELECT points \
-                                        FROM inscrits \
-                                        WHERE id=$1', [id]);
-        let new_points = points_avant.rows[0].points+pts;
+        const points_avant = await this.pointsClient(id);
+        let new_points = points_avant+pts;
+        
         if (new_points < 0) new_points = 0;
-
         try {
             await v.query('UPDATE inscrits SET points=$1 WHERE id=$2',[new_points, id]);
             return true;
@@ -148,8 +170,11 @@ function Visiteur () {
 
     this.suppProduit = async function(id) {
         try {
+            let image = await v.query('SELECT photo\
+                                      FROM produits\
+                                      WHERE id=$1',[id])
             await v.query('DELETE FROM produits WHERE id=$1', [id]);
-            return true;
+            return [image.rows[0].photo,true];
         }
         catch (err) {
             console.log("Une erreur est survenue.", err);
@@ -197,7 +222,7 @@ function Visiteur () {
     }
 
     this.prixPanier = async function(client){
-        let res = await v.query('SELECT sum(prix) as total from produits join panier on id=id_produit WHERE id_client=$1',[client]);
+        let res = await v.query('SELECT sum(prix*quantite) as total from produits join panier on id=id_produit WHERE id_client=$1',[client]);
         return res.rows[0].total;
     }
 

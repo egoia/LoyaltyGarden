@@ -40,16 +40,6 @@ $(document).ready (function () {
         }
     });
 
-    let dateMin = new Date(1900, 0, 1);
-    let dateMax = 0;
-
-    /*$("#date").datepicker({
-        minDate: dateMin,
-        maxDate: dateMax,
-        dateFormat: 'dd/mm/yy',
-        changeYear: true
-    });*/
-
     let champs = $("#nom, #prenom, #date, #mdp, #cmdp, #email");
 
     champs.keyup(function() {
@@ -94,13 +84,7 @@ $(document).ready (function () {
         let prenom = $("#prenom").val(); 
         let mdp = $("#mdp").val();
         let email = $("#email").val();
-        // récuperer la date et la convertir au format sql
-        let dateParts = $("#date").val().split('/');
-        let jour = parseInt(dateParts[0]);
-        let mois = parseInt(dateParts[1]);
-        let annee = parseInt(dateParts[2]);
-        // conversion
-        let naissance = annee+"-"+mois+"-"+jour;
+        let naissance = $("#date").val();
         $.post("http://localhost:8080/loyalty-garden/gerante/inscription", { 
             nom: nom,
             prenom: prenom,
@@ -109,16 +93,13 @@ $(document).ready (function () {
             naissance: naissance
             }, function(data) {
                 if(data) {
-                    $("#email_existe").css("display","none");
-                    $("#non_inscrit").css("display","none");                    
-                    $("#cnx").css("display","block");
-                    $("#inscrit").css("display","block");
-                    $("#inscrit").append(civilite+" "+nom+" "+prenom+" \
+                    $("#email_existe").hide();
+                    $("#non_inscrit").hide();
+                    $("#inscrit").show().append(civilite+" "+nom+" "+prenom+" \
                                          a bien été ajouté"+f+" !<br>");
                 }
                 else {
-                    $("#email_existe").css("display","block");
-                    $("#cnx").css("display","block");
+                    $("#email_existe").show();
                 }
             });
    });
