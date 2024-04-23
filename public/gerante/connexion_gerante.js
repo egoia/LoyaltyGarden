@@ -5,7 +5,7 @@ $(document).ready (function () {
             $("#mdp").attr('type', 'text');
         }
         else {
-            $("#mdp,").attr('type', 'password');
+            $("#mdp").attr('type', 'password');
         }
     });
 

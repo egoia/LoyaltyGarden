@@ -13,7 +13,46 @@ $(document).ready (function () {
         window.location.href = '/loyalty-garden/inscription';
     });
 
-    let maj = function() {
+    $("#article").click(function() {
+        window.location.href = '/loyalty-garden/ajout_article';
+    });
+
+    let supprimerMembre = function(id) {
+        $.post("http://localhost:8080/loyalty-garden/suppMembre", 
+            {id: id}, 
+            function(data) {
+                if(data) { window.location.reload(); }
+            });
+    };
+    
+    let modifier_points = function(nb, id) {
+        $.post("http://localhost:8080/loyalty-garden/modifPoints", 
+            {pts : nb,
+             id : id},
+             function(data) {
+                if(data) { window.location.reload(); }
+             }
+        );
+    };
+
+    let convertDate = function(dateSQL) {
+        let date = new Date(dateSQL);
+        let jour = date.getDate();
+        let mois = date.getMonth()+1;
+        let annee = date.getFullYear();
+        jour = jour < 10 ? '0' + jour : jour;
+        mois = mois < 10 ? '0' + mois : mois;
+        let res = jour+'/'+mois+'/'+annee;
+        return res;
+    }
+
+    let only_numbers = function(id) {
+        let valeur = $(id).val();
+        valeur = valeur.replace(/[^0-9]/g, '');
+        $(id).val(valeur);
+    }
+
+    let majM = function() {
         let nom_entier = $("#query").val();
         let mots = nom_entier.split(' ');
         let prenom = "";
@@ -30,12 +69,94 @@ $(document).ready (function () {
             function(data) {
                 $("#results").html("");
                 for (let p of data) {
-                    $("#results").append($("<li>"+p.prenom+" "+p.nom+"</li>"));
+                    let id = "suppM"+p.id;
+                    let supp = "<div><button class='supprimer' id='\
+                               "+id+"'>Supprimer</button></div>";
+                    id = "#"+id;
+
+                    let moins = "moins"+p.id;
+                    let plus = "plus"+p.id;
+                    let nb = "nb"+p.id;
+                    let modifPoints = "<div class='number-input'>\
+                                         <button class='minus-btn' id='"+moins+"'>-</button>\
+                                         <input id='"+nb+"' type='text' class='quantity'>\
+                                         <button class='plus-btn' id='"+plus+"'>+</button>\
+                                         </div>";
+                    moins = "#"+moins;
+                    plus = "#"+plus;
+                    nb = "#"+nb;
+
+                    $("#results").append("<div class='col-6 col-sm-5 col-md-4 col-lg-3 produit h-80'>\
+                                            <div id='nom'>Nom : "+p.nom+"</div>\
+                                            <div id='prix'>Prénom : "+p.prenom+"</div>\
+                                            <div id='naissane'>Naissance : "+convertDate(p.datenaiss)+"<br></div>\
+                                            "+supp+"Points : "+p.points+modifPoints+"\
+                                          </div>");
+
+                    $(nb).keyup(function(){
+                        only_numbers(nb);
+                    });
+                    $("#results").on("click", moins,function() {
+                        modifier_points(-($(nb).val()),p.id);
+                    });
+                    $("#results").on("click", plus,function() {
+                        modifier_points(+($(nb).val()),p.id);
+                    });
+
+                    $(id).click(function() {
+                        supprimerMembre(p.id);
+                    });
                 }
             }
         );
     };
 
-    $("#query").on('keyup',(maj));
+    $("#query").on('keyup',(majM));
+
+    let supprimerProd = function(id) {
+        $.post("http://localhost:8080/loyalty-garden/suppProduit", 
+            {id: id}, 
+            function(data) {
+                if(data) { window.location.reload(); }
+            });
+    };
+
+    let majP = function() {
+        let prod = $("#query2").val();
+        if (prod===undefined) {
+            prod = "";
+        }
+        $.post("http://localhost:8080/loyalty-garden/gerante/search2",
+            {nom : prod}, 
+            function(data) {
+                $("#results2").html("");
+                for (let p of data) {
+                    let id = "supp"+p.id;
+                    let supp = "<div>\
+                                    <button class='supprimer' id='"+id+"'>Supprimer</button>\
+                                </div>";
+                    id = "#"+id;
+                    $("#results2").append("<div class='col-6 col-sm-5 col-md-4 col-lg-3 produit h-80'>\
+                                                <div id='description'>\
+                                                    <div id='nom'>"+p.nom+"</div>\
+                                                    <div id='prix'>Prix : "+p.prix+"</div>\
+                                                    Catégorie : "+p.categorie+"\
+                                                    <div>"+supp+"</div>\
+                                                </div>\
+                                                <div id='image'>\
+                                                    <img id='img' src='"+p.photo+"'>\
+                                                </div>\
+                                            </div>");
+                    $(id).click(function() {
+                        supprimerProd(p.id);
+                    });
+                }
+            });
+    }
+
+    majP();
+    majM();
+
+    $("#query2").on('keyup',(majP));
 
 });
