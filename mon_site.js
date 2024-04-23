@@ -135,9 +135,73 @@ async function run() {
                 pots : await v.pots(),
                 plantes : await v.plantes(),
                 bouquets : await v.bouquets(),
-                populaires : await v.populaires()
+                populaires : await v.populaires(),
+                recommandations : await v.recommandation(client),
+                restant : (await v.pointsClient(client))-(await v.prixPanier(client))
             }
             res.render('shopping/shopping.ejs', data);
+        }
+        else {
+            res.redirect("/loyalty-garden");
+        }
+    });
+
+    server.post("/loyalty-garden/shopping",async function(req,res,next){
+        if(connecte){
+            let id = req.body["id"];
+            if(req.body["categorie"]=='plante'){
+                let pot = await v.nomToID("Pot "+ req.body["choix-pot"]);
+                let couleur = req.body["choix-couleur"];
+                await v.addPanier(client, id);
+                await v.addPotPanier(client, pot, couleur);
+            }
+            else if(req.body["categorie"]=='pot'){
+                let couleur = req.body["choix-couleur"];
+                await v.addPotPanier(client, id, couleur);
+            }
+            else{
+                await v.addPanier(client, id);
+            }
+            
+            res.redirect('/loyalty-garden/shopping');
+        }
+    });
+
+    server.get("/loyalty-garden/panier", async function(req, res, next){
+        if(connecte) {
+            let data = {
+                panier : await v.panier(client),
+                total : await v.prixPanier(client),
+                points : await v.pointsClient(client)
+            }
+            res.render('panier/panier.ejs', data);
+        }
+        else {
+            res.redirect("/loyalty-garden");
+        }
+    });
+
+    server.post("/loyalty-garden/panier/supprimer", async function(req, res, next){
+        if(connecte) {
+            let id = req.body.id;
+            let categorie = req.body.categorie;
+            if(categorie=='pot'){
+                let couleur = req.body.couleur;
+                await v.supprimerArticlePanier(client, id, couleur);
+            }
+            else{
+                await v.supprimerArticlePanier(client, id, null);
+            }
+            res.json(true);
+        }
+        else {
+            res.redirect("/loyalty-garden");
+        }
+    });
+
+    server.post("/loyalty-garden/panier", async function(req, res, next){
+        if(connecte) {
+            res.json((await v.validerPanier(client)));
         }
         else {
             res.redirect("/loyalty-garden");

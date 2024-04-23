@@ -44,12 +44,12 @@ $(document).ready (function () {
     let dateMin = new Date(1900, 0, 1);
     let dateMax = 0;
 
-    $("#date").datepicker({
+    /*$("#date").datepicker({
         minDate: dateMin,
         maxDate: dateMax,
         dateFormat: 'dd/mm/yy',
         changeYear: true
-    });
+    });*/
 
     let champs = $("#nom, #prenom, #date, #mdp, #cmdp, #email");
 

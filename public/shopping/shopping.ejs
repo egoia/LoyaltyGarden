@@ -14,6 +14,7 @@
     <div id="fond" class="container-fluid">
         
         <div id="plantes" class="presentoir-conteneur col-12">
+            
             <h3 id="titre-plante" class="titre">Nos plantes :</h3>
             <div  class="row flex-nowrap col-12 border presentoire">
                 <% plantes.forEach(plante => { %>
@@ -24,7 +25,9 @@
                         <div id="description">
                             <div id="nom"><%= plante.nom %></div>
                             <div id="prix"><%= plante.prix %></div>
-                            <form id="choix" action="/loyalty-garden/shopping/ajout-panier" method="post">
+                            <form id="choix" action="/loyalty-garden/shopping" method="post">
+                                <input type="hidden" name="id" value="<%= plante.id%>">
+                                <input type="hidden" name="categorie" value="<%=plante.categorie%>">
                                 <label for="pot">Pot :</label>
                                 <select id="pot" name="choix-pot">
                                     <option value="rond">rond</option>
@@ -39,7 +42,9 @@
                                     <option value="bordeaux">bordeaux</option>
                                     <option value="terre-cuite">terre-cuite</option>
                                 </select><br>
-                                <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                <% if( restant >= plante.prix){%>
+                                    <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                <%}%>
                             </form>
                         </div>
                     </div>
@@ -59,7 +64,9 @@
                             <div id="description">
                                 <div id="nom"><%= pot.nom %></div>
                                 <div id="prix"><%= pot.prix %></div>
-                                <form id="choix" action="/loyalty-garden/shopping/ajout-panier" method="post">
+                                <form id="choix" action="/loyalty-garden/shopping" method="post">
+                                    <input type="hidden" name="id" value="<%= pot.id%>">
+                                    <input type="hidden" name="categorie" value="<%=pot.categorie%>">
                                     <label for="couleur">Couleur :</label>
                                     <select id="couleur" name="choix-couleur">
                                         <option value="vert">vert</option>
@@ -69,7 +76,9 @@
                                         <option value="bordeaux">bordeaux</option>
                                         <option value="terre-cuite">terre-cuite</option>
                                     </select><br>
-                                    <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                    <% if( restant >= pot.prix){%>
+                                        <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                    <%}%>
                                 </form>
                             </div>
                         </div>
@@ -89,22 +98,39 @@
                             <div id="description">
                                 <div id="nom"><%= populaire.nom %></div>
                                 <div id="prix"><%= populaire.prix %></div>
-                                <form id="choix" action="/loyalty-garden/shopping/ajout-panier" method="post">
-                                    <label for="pot">Pot :</label>
-                                    <select id="pot" name="choix-pot">
-                                        <option value="rond">rond</option>
-                                        <option value="carré">carré</option>
-                                    </select><br>
-                                    <label for="couleur">Couleur :</label>
-                                    <select id="couleur" name="choix-couleur">
-                                        <option value="vert">vert</option>
-                                        <option value="marron">marron</option>
-                                        <option value="gris">gris</option>
-                                        <option value="noir">noir</option>
-                                        <option value="bordeaux">bordeaux</option>
-                                        <option value="terre-cuite">terre-cuite</option>
-                                    </select><br>
-                                    <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                <form id="choix" action="/loyalty-garden/shopping" method="post">
+                                    <input type="hidden" name="id" value="<%=populaire.id%>">
+                                    <input type="hidden" name="categorie" value="<%=populaire.categorie%>">
+
+                                    <% if(populaire.categorie=='plante'){%>
+                                        <label for="pot">Pot :</label>
+                                        <select id="pot" name="choix-pot">
+                                            <option value="rond">rond</option>
+                                            <option value="carré">carré</option>
+                                        </select><br>
+                                        <label for="couleur">Couleur :</label>
+                                        <select id="couleur" name="choix-couleur">
+                                            <option value="vert">vert</option>
+                                            <option value="marron">marron</option>
+                                            <option value="gris">gris</option>
+                                            <option value="noir">noir</option>
+                                            <option value="bordeaux">bordeaux</option>
+                                            <option value="terre-cuite">terre-cuite</option>
+                                        </select><br>
+                                    <% } else if(populaire.categorie=='pot') {%>
+                                        <label for="couleur">Couleur :</label>
+                                        <select id="couleur" name="choix-couleur">
+                                            <option value="vert">vert</option>
+                                            <option value="marron">marron</option>
+                                            <option value="gris">gris</option>
+                                            <option value="noir">noir</option>
+                                            <option value="bordeaux">bordeaux</option>
+                                            <option value="terre-cuite">terre-cuite</option>
+                                        </select><br>
+                                    <% } %>
+                                    <% if( restant >= populaire.prix){%>
+                                        <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                    <%}%>
                                 </form>
                             </div>
                         </div>
@@ -124,22 +150,64 @@
                             <div id="description">
                                 <div id="nom"><%= bouquet.nom %></div>
                                 <div id="prix"><%= bouquet.prix %></div>
-                                <form id="choix" action="/loyalty-garden/shopping/ajout-panier" method="post">
-                                    <label for="pot">Pot :</label>
-                                    <select id="pot" name="choix-pot">
-                                        <option value="rond">rond</option>
-                                        <option value="carré">carré</option>
-                                    </select><br>
-                                    <label for="couleur">Couleur :</label>
-                                    <select id="couleur" name="choix-couleur">
-                                        <option value="vert">vert</option>
-                                        <option value="marron">marron</option>
-                                        <option value="gris">gris</option>
-                                        <option value="noir">noir</option>
-                                        <option value="bordeaux">bordeaux</option>
-                                        <option value="terre-cuite">terre-cuite</option>
-                                    </select><br>
-                                    <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                <form id="choix" action="/loyalty-garden/shopping" method="post">
+                                    <input type="hidden" name="id" value="<%= bouquet.id%>">
+                                    <input type="hidden" name="categorie" value="<%=bouquet.categorie%>">
+                                    <% if( restant >= bouquet.prix){%>
+                                        <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                    <%}%>
+                                </form>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+
+            <div id="recommandations" class="presentoir-conteneur col-12">
+            
+                <h3 id="titre-reco" class="titre">Pour vous :</h3>
+                <div  class="row flex-nowrap col-12 border presentoire">
+                    <% recommandations.forEach(reco => { %>
+                        <div class="col-6 col-sm-5 col-md-4 col-lg-3 produit h-80">
+                            <div id="image">
+                                <img id="img" src="<%= reco.photo %>" alt="image">
+                            </div>
+                            <div id="description">
+                                <div id="nom"><%= reco.nom %></div>
+                                <div id="prix"><%= reco.prix %></div>
+                                <form id="choix" action="/loyalty-garden/shopping" method="post">
+                                    <input type="hidden" name="id" value="<%= reco.id%>">
+                                    <input type="hidden" name="categorie" value="<%=reco.categorie%>">
+                                    
+                                    <% if(reco.categorie=='plante'){%>
+                                        <label for="pot">Pot :</label>
+                                        <select id="pot" name="choix-pot">
+                                            <option value="rond">rond</option>
+                                            <option value="carré">carré</option>
+                                        </select><br>
+                                        <label for="couleur">Couleur :</label>
+                                        <select id="couleur" name="choix-couleur">
+                                            <option value="vert">vert</option>
+                                            <option value="marron">marron</option>
+                                            <option value="gris">gris</option>
+                                            <option value="noir">noir</option>
+                                            <option value="bordeaux">bordeaux</option>
+                                            <option value="terre-cuite">terre-cuite</option>
+                                        </select><br>
+                                    <% } else if(reco.categorie=='pot') {%>
+                                        <label for="couleur">Couleur :</label>
+                                        <select id="couleur" name="choix-couleur">
+                                            <option value="vert">vert</option>
+                                            <option value="marron">marron</option>
+                                            <option value="gris">gris</option>
+                                            <option value="noir">noir</option>
+                                            <option value="bordeaux">bordeaux</option>
+                                            <option value="terre-cuite">terre-cuite</option>
+                                        </select><br>
+                                    <% } %>
+                                    <% if( restant >= reco.prix){%>
+                                        <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                    <%}%>
                                 </form>
                             </div>
                         </div>

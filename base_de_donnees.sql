@@ -11,6 +11,7 @@ DROP TABLE IF EXISTS panier;
 CREATE USER loyalty_garden WITH PASSWORD 'loyalty_garden';
 
 CREATE TYPE categorie AS ENUM ('plante', 'bouquet', 'pot');
+CREATE TYPE couleur AS ENUM ('vert', 'marron', 'terre-cuite', 'gris', 'noir', 'bordeaux');
 
 CREATE TABLE inscrits (
     id SERIAL PRIMARY KEY,
@@ -28,28 +29,34 @@ CREATE TABLE produits (
     prix INTEGER, 
     categorie categorie,
     photo VARCHAR(255),
-    achats INTEGER 
+    achats INTEGER
 );
 
 CREATE TABLE panier (
     id_client INTEGER REFERENCES inscrits(id),
-    id_produit INTEGER REFERENCES produits(id),
-    quantite INTEGER
+    id_produit INTEGER REFERENCES produits(id), 
+    quantite INTEGER,
+    couleur couleur
 );
 
 GRANT ALL PRIVILEGES ON TABLE produits TO loyalty_garden;
+GRANT USAGE, SELECT ON SEQUENCE produits_id_seq TO loyalty_garden;
 
 GRANT ALL PRIVILEGES ON TABLE inscrits TO loyalty_garden;
+GRANT USAGE, SELECT ON SEQUENCE inscrits_id_seq TO loyalty_garden;
 
-INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('rosier rose', 1500, 'plante', '/shopping/produits/rosier-rose.jpeg',0);
-INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('rosier rouge', 1500, 'plante', '/shopping/produits/rosier-rouge.jpeg',0);
-INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('pot rond', 200, 'pot', '/shopping/produits/pot-rond.jpeg',0);
-INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('pot carré', 200, 'pot', '/shopping/produits/pot-carre.jpeg',0);
-INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('bouquet de tulipes', 1900, 'bouquet', '/shopping/produits/bouquet-tulipe.jpg',0);
-INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('bouquet de jonquilles', 1800, 'bouquet', '/shopping/produits/bouquet-jonquille.jpeg',0);
-INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('bouquet de roses', 2000, 'bouquet', '/shopping/produits/bouquet-rose.jpeg',0);
-INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('petit olivier', 2500, 'plante', '/shopping/produits/petit-olivier.jpeg',1);
-INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('fraisier', 1300, 'plante', '/shopping/produits/fraisier.jpeg',0);
+GRANT ALL PRIVILEGES ON TABLE panier TO loyalty_garden;
+GRANT USAGE, SELECT ON SEQUENCE inscrits_id_seq TO loyalty_garden;
+
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Rosier rose', 1500, 'plante', '/shopping/produits/rosier-rose.jpeg',0);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Rosier rouge', 1500, 'plante', '/shopping/produits/rosier-rouge.jpeg',0);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Pot rond', 200, 'pot', '/shopping/produits/pot-rond.jpeg',0);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Pot carré', 200, 'pot', '/shopping/produits/pot-carre.jpeg',0);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Bouquet de tulipes', 1900, 'bouquet', '/shopping/produits/bouquet-tulipe.jpg',0);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Bouquet de jonquilles', 1800, 'bouquet', '/shopping/produits/bouquet-jonquille.jpeg',0);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Bouquet de roses', 2000, 'bouquet', '/shopping/produits/bouquet-rose.jpeg',0);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Petit olivier', 2500, 'plante', '/shopping/produits/petit-olivier.jpeg',1);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Fraisier', 1300, 'plante', '/shopping/produits/fraisier.jpeg',0);
 
 INSERT INTO inscrits (mdp,nom,prenom,email,datenaiss,points) VALUES ('$2b$10$7I8QUqgprFRLoC8ZwDvAMe5nzrhJBCgR7WXYSU4fLoxrj/UyQG.eq','Bouloufa','Melissa','melissa@gmail.com','2003-08-14',0);
 INSERT INTO inscrits (mdp,nom,prenom,email,datenaiss,points) VALUES ('$2b$10$sqknl/9uW3vZhPhzbpttM.xljdCJNvHeUGDqMnTz8RhGbvabSdEnO','Saidoune','Elyas','elyas@gmail.com','2003-12-17',0);

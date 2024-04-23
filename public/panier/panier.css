@@ -1,0 +1,122 @@
+header{
+    height: 100px;
+}
+
+.produit-panier{
+    background-color: brown;
+    height: 170px;
+    position:relative;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-color: brown;
+    border-width: 3px;
+    border-style: solid;
+}
+
+.image-conteneur{
+    position: absolute;
+    left:0%;
+    top: 50%;
+    transform: translate(0%,-50%);
+    height: 90%;
+    margin-left: 3px;
+    border-right: 2px dashed;
+    border-color: greenyellow;
+}
+
+.image{
+    position: absolute;
+    left: 0%;
+    height: 100%;
+    width: auto;
+    border-radius: 10px;
+}
+
+.info{
+    position: absolute;
+    right: 0%;
+    top: 50%;
+    transform: translate(0%,-50%);
+    height: 90%;
+}
+
+.supprimer{
+    position: absolute;
+    right: 5px;
+    bottom: 0px;
+}
+
+.prix{
+    font-size: larger;
+    position: absolute;
+    right: auto;
+    left:10px;
+    top:20px;
+    margin-left: 10px;
+}
+@media (min-width: 768px) { 
+    .prix {
+        top:0px;
+        right: 10px;
+        left: auto;
+    }
+}
+
+.nom{
+    left: 10px;
+    margin-left: 10px;
+    font-size: larger;
+    position: absolute;
+}
+
+.couleur{
+    bottom:0px;
+    left: 10px;
+    margin-left: 10px;
+    font-size: larger;
+    position: absolute;
+}
+
+.validation{
+    position: relative;
+    height: 100px;
+    border-top: 3px solid;
+    margin-top: 10px;
+}
+
+.valider{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(0,-50%);
+    height: auto;
+}
+
+#total-conteneur{
+    position: absolute;
+    right: 50%;
+    top: 50%;
+    transform: translate(0,-50%);
+    border-right: dotted;
+    margin-right: 10px;
+    height: 100%;
+}
+
+#total{
+    position: absolute;
+    top: 50%;
+    transform: translate(0,-50%);
+    width : 100%;
+    text-align: center;
+}
+
+#validation-impossible{
+    position: relative;
+    width: 100%;
+    text-align: center;
+    height: 50px;
+    font-size: large;
+    color: red;
+    display: none;
+}
+

@@ -1,6 +1,5 @@
 body{
     height:2500;
-    
     overflow-x: hidden;
 }
 
@@ -14,20 +13,24 @@ body{
     position: absolute;
 }
 
+#recommandations{
+    top: 400px;
+}
+
 #populaires{
-    top:400px
+    top:870px;
 }
 
 #plantes{
-    top: 870px;
-}
-
-#bouquets{
     top: 1330px;
 }
 
+#bouquets{
+    top: 1790px;
+}
+
 #pots{
-    top : 1790px;
+    top : 2210px;
 }
 
 

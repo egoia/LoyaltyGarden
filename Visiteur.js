@@ -82,28 +82,98 @@ function Visiteur () {
     }
 
     this.plantes = async function(){
-        let res = await v.query('SELECT nom, prix, photo from produits WHERE categorie = \'plante\'');
+        let res = await v.query('SELECT * from produits WHERE categorie = \'plante\'');
         return res.rows;
     }
 
     this.pots = async function(){
-        let res = await v.query('SELECT nom, prix, photo from produits WHERE categorie = \'pot\'');
+        let res = await v.query('SELECT * from produits WHERE categorie = \'pot\'');
         return res.rows;
     }
 
     this.bouquets = async function(){
-        let res = await v.query('SELECT nom, prix, photo from produits WHERE categorie = \'bouquet\'');
+        let res = await v.query('SELECT * from produits WHERE categorie = \'bouquet\'');
         return res.rows;
     }
 
     this.populaires = async function(){
-        return (await v.query('SELECT nom, prix, photo from produits where NOT categorie=\'pot\' order by achats DESC LIMIT 5')).rows;
+        return (await v.query('SELECT * from produits where NOT categorie=\'pot\' order by achats DESC LIMIT 5')).rows;
+    }
+
+    this.recommandation = async function(client){
+        return (await v.query('SELECT * from produits where prix <= (SELECT points FROM inscrits WHERE id=$1)',[client])).rows;
     }
 
     this.panier = async function(client){
-        let res = await v.query('SELECT nom, prix, photo from produits WHERE id in (SELECT id_produit FROM panier WHERE id_client=$1');
+        let res = await v.query('SELECT * from produits join panier on id=id_produit WHERE id_client=$1',[client]);
         return res.rows;
     }
+
+    this.prixPanier = async function(client){
+        let res = await v.query('SELECT sum(prix) as total from produits join panier on id=id_produit WHERE id_client=$1',[client]);
+        return res.rows[0].total;
+    }
+
+    this.pointsClient = async function(client){
+        let res = await v.query('SELECT points from inscrits where id=$1',[client]);
+        return res.rows[0].points;
+    }
+
+    this.addPanier = async function(client, produit){
+        let produitDansPanier = await v.query('SELECT id_client, id_produit FROM panier WHERE id_client = $1 and id_produit = $2', [client, +produit]);
+        if(produitDansPanier.rows.length==0){ //requete vide
+            await v.query('INSERT INTO panier (id_client, id_produit, quantite) VALUES ($1, $2, $3)', [client, +produit, 1]);
+            return;
+        }
+        await v.query('UPDATE panier SET quantite=quantite+1 WHERE id_client=$1 and id_produit=$2', [client, +produit]);
+    }
+
+    this.addPotPanier = async function(client, produit, couleur){
+        let produitDansPanier = await v.query('SELECT id_client, id_produit FROM panier WHERE id_client = $1 and id_produit = $2 and couleur = $3', [client, produit, couleur]);
+        if(produitDansPanier.rows.length==0){ //requete vide
+            await v.query('INSERT INTO panier (id_client, id_produit, quantite, couleur) VALUES ($1, $2, $3, $4)', [client, +produit, 1, couleur]);
+            return;
+        }
+        await v.query('UPDATE panier SET quantite = quantite +1 WHERE id_client = $1 and id_produit = $2 and couleur=$3', [client, +produit, couleur]);
+
+    }
+
+    this.supprimerArticlePanier = async function(client, produit, couleur){
+        if(couleur!=null){
+            let quantite = (await v.query('SELECT quantite FROM panier WHERE id_client=$1 AND id_produit=$2 AND couleur=$3',[client, produit, couleur])).rows[0].quantite;
+            if(quantite>1){
+                await v.query('UPDATE panier SET quantite = quantite-1 WHERE id_client=$1 AND id_produit=$2 AND couleur=$3',[client,produit,couleur]);
+                return
+            }
+            await v.query('DELETE FROM panier WHERE id_client=$1 AND id_produit=$2 AND couleur=$3',[client,produit,couleur]);
+            return;
+        }
+        console.log(client,produit);
+        let quantite = (await v.query('SELECT quantite FROM panier WHERE id_client=$1 AND id_produit=$2',[client, produit])).rows[0].quantite;
+            if(quantite>1){
+                await v.query('UPDATE panier SET quantite = quantite-1 WHERE id_client=$1 AND id_produit=$2',[client,produit]);
+                return
+            }
+            await v.query('DELETE FROM panier WHERE id_client=$1 AND id_produit=$2',[client,produit]);
+            return;
+    }
+
+    this.validerPanier = async function(client){
+        let prix = await this.prixPanier(client);
+        if(prix > (await this.pointsClient(client))) return false;
+        await v.query('DELETE FROM panier WHERE id_client=$1 ',[client]);
+        console.log("prix : ",prix);
+        await v.query('UPDATE inscrits SET points = points-$1 WHERE id =$2',[prix, client])
+        return true;
+    }
+
+    this.nomToID = async function(nom){
+        let id = await v.query('SELECT id from produits WHERE nom = $1',[nom]);
+        return id.rows[0].id;
+    }
+
+    
+        
 
 }
 
