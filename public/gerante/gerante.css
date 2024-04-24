@@ -1,5 +1,13 @@
-body{
+header{
+    position : relative;
+    background-color: rgba(215, 200, 188, 0.5);
+}
+
+#connectee{
     background-image: url('/ressources/fond_fleurs.png');
+    background-color: rgba(215, 200, 188, 0.5);
+    height : 100%;
+    width : 100%;
 }
 
 label, #results {
@@ -13,9 +21,11 @@ label, #results {
     overflow: visible;
     border-radius: 10px;
     overflow-x: auto;
+    overflow-y : hidden;
 }
 
 #image{
+    border-radius: 10px;
     position: absolute;
     width: 100%;
     height: 55%;
@@ -42,7 +52,7 @@ label, #results {
 }
 
 .produit{
-    background-color: rgb(220, 237, 196);
+    background-color: rgb(230, 238, 219);
     height : auto;
     display: block;
     position: relative;
