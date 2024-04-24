@@ -2,7 +2,7 @@ body {
     font-size : 20px;
     background-image: url('/ressources/fond_fleurs.png');
     background-size: cover;
-    background-color: rgba(215, 200, 188, 0.9);
+    background-color: rgba(215, 200, 188, 0.5);
 }
 
 #non_connecte, #non_inscrit, #non_ajoute, #inscrit, #ajoute {

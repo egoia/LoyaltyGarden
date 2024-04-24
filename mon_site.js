@@ -23,11 +23,10 @@ async function run() {
     const PORT = 8080;
 
     const multer  = require('multer');
-    const path = require('path');
     const fs = require('fs');
     const upload = multer({dest : "public/shopping/produits/" });
 
-    server.get("/loyalty-garden/gerante/search", async function(req, res, next) {
+    server.get("/loyalty-garden/gerante/search", async function(req, res) {
         if(gerante) {
             let prenom = req.query.prenom;
             let nom = req.query.nom;
@@ -42,7 +41,7 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden/gerante", async function(req, res, next){
+    server.get("/loyalty-garden/gerante", async function(req, res){
         if (!gerante && !connecte) {
             res.sendFile("connexion_gerante.html", {root: 'public/gerante'});
         }
@@ -54,7 +53,7 @@ async function run() {
         }
     });
 
-    server.post("/loyalty-garden/gerante", async function(req, res, next) {
+    server.post("/loyalty-garden/gerante", async function(req, res) {
         
         let bool = req.body.mdp === mot_de_passe;
         if (bool) {
@@ -66,7 +65,7 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden", async function(req, res, next){
+    server.get("/loyalty-garden", async function(req, res){
         if(!connecte && !gerante) 
             res.sendFile("accueil.html", {root: 'public/accueil'});
         else if (connecte)
@@ -75,7 +74,7 @@ async function run() {
             res.redirect("/loyalty-garden/gerante");
     });
 
-    server.post("/loyalty-garden/connexion", async function(req, res, next){
+    server.post("/loyalty-garden/connexion", async function(req, res){
         if(!connecte && !gerante) {
             let email = req.body.email;
             let mdp = req.body.mdp;
@@ -91,9 +90,14 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden/inscription", async function(req, res, next){
+    server.get("/loyalty-garden/anniversaire", async function(req, res){
+        let anniversaire = await v.anniversaire(client);
+        res.json(anniversaire);
+    });
+
+    server.get("/loyalty-garden/inscription", async function(req, res){
         if(gerante){
-            res.sendFile("inscription.html", {root: 'public/inscription'});
+            res.sendFile("ajout_membre.html", {root: 'public/gerante'});
         }
         else {
             res.redirect("/loyalty-garden/shopping");
@@ -153,7 +157,7 @@ async function run() {
         if(gerante) {
             let supprime = await v.suppProduit(req.body.id);
             if(supprime[1]) {
-                console.log(cheminFichier);
+                let cheminFichier = 'public/shopping/produits/'+supprime[0];
                 if (fs.existsSync(cheminFichier)) {
                     fs.unlinkSync(cheminFichier);
                 }
@@ -188,7 +192,7 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden/connexion", async function(req, res, next){
+    server.get("/loyalty-garden/connexion", async function(req, res){
         if(!connecte && !gerante){
             res.sendFile("connexion.html", {root: 'public/connexion'});
         }
@@ -206,15 +210,17 @@ async function run() {
         res.json(true);
     });
 
-    server.get("/loyalty-garden/shopping", async function(req, res, next){
+    server.get("/loyalty-garden/shopping", async function(req, res){
         if(connecte) {
+            let pts = await v.pointsClient(client);
             let data = {
                 pots : await v.pots(),
                 plantes : await v.plantes(),
                 bouquets : await v.bouquets(),
                 populaires : await v.populaires(),
                 recommandations : await v.recommandation(client),
-                restant : (await v.pointsClient(client))-(await v.prixPanier(client))
+                restant : pts-(await v.prixPanier(client)),
+                points : pts
             }
             res.render('shopping/shopping.ejs', data);
         }
@@ -223,7 +229,7 @@ async function run() {
         }
     });
 
-    server.post("/loyalty-garden/shopping",async function(req,res,next){
+    server.post("/loyalty-garden/shopping",async function(req,res){
         if(connecte){
             let id = req.body["id"];
             if(req.body["categorie"]=='plante'){
@@ -244,7 +250,7 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden/panier", async function(req, res, next){
+    server.get("/loyalty-garden/panier", async function(req, res){
         if(connecte) {
             let data = {
                 panier : await v.panier(client),
@@ -258,7 +264,7 @@ async function run() {
         }
     });
 
-    server.post("/loyalty-garden/panier/supprimer", async function(req, res, next){
+    server.post("/loyalty-garden/panier/supprimer", async function(req, res){
         if(connecte) {
             let id = req.body.id;
             let categorie = req.body.categorie;
@@ -276,7 +282,7 @@ async function run() {
         }
     });
 
-    server.post("/loyalty-garden/panier", async function(req, res, next){
+    server.post("/loyalty-garden/panier", async function(req, res){
         if(connecte) {
             res.json((await v.validerPanier(client)));
         }

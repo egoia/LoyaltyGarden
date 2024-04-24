@@ -1,5 +1,5 @@
 const pg = require('pg');
-const bcrypt = require('bcrypt')
+const bcrypt = require('bcrypt');
 
 function Visiteur () {
     const pool = new pg.Pool({
@@ -46,10 +46,10 @@ function Visiteur () {
     }
 
     this.anniversaire = async function(id) {
-        let naissance = await v.query('SELECT datenaiss\
+        let res_requete = await v.query('SELECT prenom, datenaiss\
                                        FROM inscrits\
                                        WHERE id=$1', [id]);
-        naissance = new Date(naissance.rows[0].datenaiss);
+        let naissance = new Date(res_requete.rows[0].datenaiss);
         let aujourdhui = new Date();
 
         let mois_naissance = naissance.getMonth()+1;
@@ -57,8 +57,12 @@ function Visiteur () {
         let jour_naissance = naissance.getDate();
         let jour_aujourdhui  = aujourdhui.getDate();
         
-        return(mois_naissance===mois_aujourdhui
-                && jour_naissance===jour_aujourdhui);
+        let tab = [];
+        tab[0] = mois_naissance===mois_aujourdhui
+                && jour_naissance===jour_aujourdhui;
+        tab[1] = res_requete.rows[0].prenom;
+            
+        return(tab);
     }
 
     this.connexion = async function(email, mdp) {
