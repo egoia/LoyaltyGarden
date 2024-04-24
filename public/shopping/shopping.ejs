@@ -86,7 +86,7 @@
                         <div id="description">
                             <div id="nom"><%= plante.nom %></div>
                             <div id="prix"><%= plante.prix %></div>
-                            <form id="choix" action="/loyalty-garden/shopping" method="post">
+                            <form class="choix">
                                 <input type="hidden" name="id" value="<%= plante.id%>">
                                 <input type="hidden" name="categorie" value="<%=plante.categorie%>">
                                 <label for="pot">Pot :</label>
@@ -125,7 +125,7 @@
                             <div id="description">
                                 <div id="nom"><%= pot.nom %></div>
                                 <div id="prix"><%= pot.prix %></div>
-                                <form id="choix" action="/loyalty-garden/shopping" method="post">
+                                <form class="choix">
                                     <input type="hidden" name="id" value="<%= pot.id%>">
                                     <input type="hidden" name="categorie" value="<%=pot.categorie%>">
                                     <label for="couleur">Couleur :</label>
@@ -159,7 +159,7 @@
                             <div id="description">
                                 <div id="nom"><%= populaire.nom %></div>
                                 <div id="prix"><%= populaire.prix %></div>
-                                <form id="choix" action="/loyalty-garden/shopping" method="post">
+                                <form class="choix" >
                                     <input type="hidden" name="id" value="<%=populaire.id%>">
                                     <input type="hidden" name="categorie" value="<%=populaire.categorie%>">
 
@@ -211,7 +211,7 @@
                             <div id="description">
                                 <div id="nom"><%= bouquet.nom %></div>
                                 <div id="prix"><%= bouquet.prix %></div>
-                                <form id="choix" action="/loyalty-garden/shopping" method="post">
+                                <form class="choix" >
                                     <input type="hidden" name="id" value="<%= bouquet.id%>">
                                     <input type="hidden" name="categorie" value="<%=bouquet.categorie%>">
                                     <% if( restant >= bouquet.prix){%>
@@ -236,7 +236,7 @@
                             <div id="description">
                                 <div id="nom"><%= reco.nom %></div>
                                 <div id="prix"><%= reco.prix %></div>
-                                <form id="choix" action="/loyalty-garden/shopping" method="post">
+                                <form class="choix" >
                                     <input type="hidden" name="id" value="<%= reco.id%>">
                                     <input type="hidden" name="categorie" value="<%=reco.categorie%>">
                                     

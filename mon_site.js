@@ -225,22 +225,24 @@ async function run() {
 
     server.post("/loyalty-garden/shopping",async function(req,res,next){
         if(connecte){
-            let id = req.body["id"];
-            if(req.body["categorie"]=='plante'){
-                let pot = await v.nomToID("Pot "+ req.body["choix-pot"]);
-                let couleur = req.body["choix-couleur"];
+            let id = req.body.id;
+            if(req.body.categorie=='plante'){
+                let pot = await v.nomToID("Pot "+ req.body.pot);
+                let couleur = req.body.couleur;
                 await v.addPanier(client, id);
                 await v.addPotPanier(client, pot, couleur);
             }
-            else if(req.body["categorie"]=='pot'){
-                let couleur = req.body["choix-couleur"];
+            else if(req.body.categorie=='pot'){
+                let couleur = req.body.couleur;
                 await v.addPotPanier(client, id, couleur);
             }
             else{
                 await v.addPanier(client, id);
             }
-            
-            res.redirect('/loyalty-garden/shopping');
+            res.status(200).end();
+        }
+        else {
+            res.redirect("/loyalty-garden");
         }
     });
 
