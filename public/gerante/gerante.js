@@ -26,13 +26,15 @@ $(document).ready (function () {
     };
     
     let modifier_points = function(nb, id) {
-        $.post("http://localhost:8080/loyalty-garden/modifPoints", 
+        if(nb!==undefined && nb!==0) {
+            $.post("http://localhost:8080/loyalty-garden/modifPoints", 
             {pts : nb,
              id : id},
              function(data) {
                 if(data) { window.location.reload(); }
              }
-        );
+            );
+        }
     };
 
     let convertDate = function(dateSQL) {

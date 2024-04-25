@@ -1,6 +1,6 @@
 header{
     position : relative;
-    margin-bottom : 200px;
+    margin-bottom : 150px;
 }
 
 body {
@@ -122,12 +122,12 @@ body {
     text-align: center;
 }
 
-#validation-impossible{
+#validation-impossible, #validation-ok{
     position: relative;
     width: 100%;
     text-align: center;
     height: 50px;
-    font-size: large;
+    font-size: 25px;
     color: red;
     display: none;
 }
