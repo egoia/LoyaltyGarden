@@ -30,7 +30,9 @@ $(document).ready (function () {
         
         $.post("http://localhost:8080/loyalty-garden/panier/", {}, 
             function(data) {
-                if(data) window.location.reload();
+                if(data) {
+                    window.location.reload();
+                } 
                 else{
                     $("#validation-impossible").show();
                 }

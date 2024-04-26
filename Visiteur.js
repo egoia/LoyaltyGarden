@@ -143,7 +143,6 @@ function Visiteur () {
     this.modifPoints = async function(pts, id) {
         const points_avant = await this.pointsClient(id);
         let new_points = points_avant+pts;
-        
         if (new_points < 0) new_points = 0;
         try {
             await v.query('UPDATE inscrits SET points=$1 WHERE id=$2',[new_points, id]);
