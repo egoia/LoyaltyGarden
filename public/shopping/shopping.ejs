@@ -23,6 +23,31 @@
 
     <div id="anniversaire"></div>
     <div id="fond" class="container-fluid">
+
+        <div id="anniversaire_cadeaux" class="presentoir-conteneur col-12">
+            
+            <h3 id="titre-reco" class="titre">Vos cadeaux d'anniversaire :</h3>
+            <div  class="row flex-nowrap col-12 border presentoire">
+                <% anniversaire.forEach(anniv => { %>
+                    <div class="col-6 col-sm-5 col-md-4 col-lg-3 produit h-80">
+                        <div id="image">
+                            <img id="img" src="<%= anniv.photo %>" alt="image">
+                        </div>
+                        <div id="description">
+                            <div id="nom"><%= anniv.nom %></div>
+                            <div id="prix"><%= anniv.prix %></div>
+                            <form class="choix" >
+                                <input type="hidden" name="id" value="<%= anniv.id%>">
+                                <input type="hidden" name="categorie" value="<%=anniv.categorie%>">
+                                <% if( restant >= anniv.prix){%>
+                                    <input id="ajouter" type="submit" value="Ajouter au Panier">
+                                <%}%>
+                            </form>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
         
         <div id="plantes" class="presentoir-conteneur col-12">
             

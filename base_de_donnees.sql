@@ -10,7 +10,7 @@ DROP TABLE IF EXISTS panier;
 
 CREATE USER loyalty_garden WITH PASSWORD 'loyalty_garden';
 
-CREATE TYPE categorie AS ENUM ('plante', 'bouquet', 'pot');
+CREATE TYPE categorie AS ENUM ('plante', 'bouquet', 'pot', 'anniversaire');
 CREATE TYPE couleur AS ENUM ('vert', 'marron', 'terre-cuite', 'gris', 'noir', 'bordeaux');
 
 CREATE TABLE inscrits (
@@ -57,6 +57,10 @@ INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Bouquet de jonqu
 INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Bouquet de roses', 2000, 'bouquet', '/shopping/produits/bouquet-rose.jpeg',0);
 INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Petit olivier', 2500, 'plante', '/shopping/produits/petit-olivier.jpeg',1);
 INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Fraisier', 1300, 'plante', '/shopping/produits/fraisier.jpeg',0);
+
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Orchidée', 700, 'anniversaire', '/shopping/produits/fleur-anniversaire.jpg',0);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Cours de jardinage', 500, 'anniversaire', '/shopping/produits/cours.png',0);
+INSERT INTO produits (nom,prix,categorie,photo,achats) VALUES ('Pot Spécial', 0, 'anniversaire', '/shopping/produits/pot-anniversaire.jpg',0);
 
 INSERT INTO inscrits (mdp,nom,prenom,email,datenaiss,points) VALUES ('$2b$10$7I8QUqgprFRLoC8ZwDvAMe5nzrhJBCgR7WXYSU4fLoxrj/UyQG.eq','Bouloufa','Melissa','melissa@gmail.com','2003-08-14',0);
 INSERT INTO inscrits (mdp,nom,prenom,email,datenaiss,points) VALUES ('$2b$10$sqknl/9uW3vZhPhzbpttM.xljdCJNvHeUGDqMnTz8RhGbvabSdEnO','Saidoune','Elyas','elyas@gmail.com','2003-12-17',0);

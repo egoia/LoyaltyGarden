@@ -220,7 +220,8 @@ async function run() {
                 populaires : await v.populaires(),
                 recommandations : await v.recommandation(client),
                 restant : pts-(await v.prixPanier(client)),
-                points : pts
+                points : pts,
+                anniversaire : await v.produitAnniversaire(client)
             }
             res.render('shopping/shopping.ejs', data);
         }

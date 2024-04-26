@@ -213,11 +213,15 @@ function Visiteur () {
     }
 
     this.populaires = async function(){
-        return (await v.query('SELECT * from produits where NOT categorie=\'pot\' order by achats DESC LIMIT 5')).rows;
+        return (await v.query('SELECT * from produits where NOT categorie=\'pot\' and NOT categorie=\'anniversaire\' order by achats DESC LIMIT 5')).rows;
     }
 
     this.recommandation = async function(client){
-        return (await v.query('SELECT * from produits where prix <= (SELECT points FROM inscrits WHERE id=$1)',[client])).rows;
+        return (await v.query("SELECT * from produits where prix <= (SELECT points FROM inscrits WHERE id=$1) and not categorie='anniversaire'",[client])).rows;
+    }
+
+    this.produitAnniversaire = async function(client){
+        return (await v.query('SELECT * from produits where categorie=\'anniversaire\'')).rows;
     }
 
     this.panier = async function(client){

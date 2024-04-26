@@ -12,6 +12,14 @@ $(document).ready (function () {
         $.get("http://localhost:8080/loyalty-garden/anniversaire", {},
             function(data) {
                 if(data[0]) {
+                    $("#anniversaire_cadeaux").show();
+
+                    $("#recommandations").css("top", "820px");
+                    $("#populaires").css("top", "1280px");
+                    $("#plantes").css("top", "1740px");
+                    $("#bouquets").css("top", "2160px");
+                    $("#pots").css("top", "2620px");
+
                     $("#anniversaire").show();
                     $("#anniversaire").html("<p id='text_anniv'>\
                                             Joyeux anniversaire "+data[1]+"\

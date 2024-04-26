@@ -19,6 +19,11 @@ body{
     position: absolute;
 }
 
+#anniversaire_cadeaux {
+    display : none;
+    top : 350px;
+}
+
 #recommandations{
     top: 350px;
 }
