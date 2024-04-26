@@ -123,6 +123,10 @@ $(document).ready (function () {
 
     let majP = function() {
         let prod = $("#query2").val();
+        if(prod.length>0){
+            prod = prod[0].toUpperCase() 
+                    + prod.substring(1).toLowerCase();
+        }
         if (prod===undefined) {
             prod = "";
         }
