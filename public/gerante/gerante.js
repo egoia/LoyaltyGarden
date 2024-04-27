@@ -98,10 +98,11 @@ $(document).ready (function () {
                     $(nb).keyup(function(){
                         only_numbers(nb);
                     });
-                    $("#results").on("click", moins,function() {
+                    
+                    $("#results").off("click", moins).on("click", moins,function() {
                         modifier_points(-($(nb).val()),p.id);
                     });
-                    $("#results").on("click", plus,function() {
+                    $("#results").off("click", plus).on("click", plus,function() {
                         modifier_points(+($(nb).val()),p.id);
                     });
                     
