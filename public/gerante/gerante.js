@@ -3,18 +3,18 @@ $(document).ready (function () {
     $("#deconnexion").click(function() {
         $("#connecte").css("display","none");
         $("#non_connecte").css("display","block");
-        $.get("http://localhost:8080/loyalty-garden/deconnexion", {}, 
+        $.get("http://localhost:8080/deconnexion", {}, 
             function(data) {
                 if(data) window.location.reload();
             });
     });
 
     $("#inscription").click(function() {
-        window.location.href = '/loyalty-garden/inscription';
+        window.location.href = '/inscription';
     });
 
     $("#article").click(function() {
-        window.location.href = '/loyalty-garden/gerante/ajout_article';
+        window.location.href = '/gerante/ajout_article';
     });
 
     let supprimerMembre = function(id) {
@@ -93,6 +93,7 @@ $(document).ready (function () {
                                             <div id='prix'>Prénom : "+p.prenom+"</div>\
                                             <div id='naissane'>Naissance : "+convertDate(p.datenaiss)+"<br></div>\
                                             "+supp+"Points : "+p.points+modifPoints+"\
+                                            <div id='mail'><br>"+p.email+"</div>\
                                           </div>");
 
                     $(nb).keyup(function(){

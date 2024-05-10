@@ -30,7 +30,7 @@ $(document).ready (function () {
                 console.log("callback post send");
                 if(data) {
                     $("p").hide();
-                    window.location.href = '/loyalty-garden/gerante';
+                    window.location.href = '/gerante';
                 }
                 else {
                     $("p").show();

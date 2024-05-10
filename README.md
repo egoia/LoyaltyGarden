@@ -1,93 +1,70 @@
 # progweb
-
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://moule.informatique.univ-paris-diderot.fr/bouloufa/progweb.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://moule.informatique.univ-paris-diderot.fr/bouloufa/progweb/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Membres : 
+    Melissa Bouloufa
+    Elyas Saidoune
 
 ## Name
-Choose a self-explaining name for your project.
+LOYALTY GARDEN
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Site web de cartes de fidélité pour un magasin de jardinage.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Initialiser la base de données 
+Aller sur psql à l'aide de la commande :
+    `psql`
+et taper la commande : 
+    `\i base_de_donnees`
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Lancer le serveur
+Exécuter le fichier mon_site.js (dans son répertoire) : 
+    `node mon_site.js`
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Conseil de test
+   1- Lancez le serveur et allez sur la page `localhost:8080/`
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+   2- Cliquez sur "connexion gérante" et tapez le mot de passe "gerante"
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+   2*- Vous pouvez consulter les produits et les membres
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+   3- Cliquez sur "ajouter un membre" et complétez le formulaire (attention, il faut respecter le format décrit dans les info-bulles). Mettez en date de naissance celle d'aujourd'hui ! :)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+   4- Si vous le voulez, ajoutez un produit en cliquant sur le bouton fait pour ça. Vous pourrez mettre une photo de votre produit
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+   5- Retournez sur la page principale, recherchez le membre que vous avez créé et ajoutez lui des points (~3000)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+   6- Déconnectez-vous du compte de la gérante et retournez à la page d'accueil (route '/')
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+   7- Connectez-vous au compte du membre que vous avez créé
 
-## License
-For open source projects, say how it is licensed.
+   8- Admirez l'animation en l'honneur de votre anniversaire et ajoutez les produits que vous souhaitez à votre panier
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+   9- Consultez votre panier en cliquant sur le bouton en haut à droite, supprimez des articles ou validez le panier
+
+   10- Voilà !
+
+
+## Utilisation
+La page d'accueil vous propose 2 types de connexion : 
+
+    1. Connexion d'une gérante : 
+        ¤ Le mot de passe est "gerante".
+        ¤ Elle peut consulter les membres, en chercher un en fonction de son nom ou de son prénom (ou les deux) et voir ses informations, lui ajouter ou lui retirer des points, supprimer son compte.
+         -> La création d'un membre se fait à l'aide d'un formulaire (cliquer sur le bouton "ajouter un membre")
+        ¤ Elle peut consulter les cadeaux, en chercher un en fonction de son nom et voir ses informations et le supprimer.
+         -> L'ajout d'un article se fait à l'aide d'un formulaire
+          (cliquer sur le bouton "ajouter un article")
+        ¤ Elle peut se déconnecter.
+
+    2. Connexion d'une cliente :
+        ¤ Utilisez, par exemple : 
+            email : melissa@gmail.com
+            mot de passe : abcde
+        ¤ Elle peut consulter le catalogue des cadeaux en fonction des catégories (les pots, les plantes, les cadeaux recommandés, les cadeaux qui peuvent être achetés (pour vous)...).
+         -> Les produits "pour vous" s'affichent en fonction du nombre de points de la cliente en prenant en compte ceux du panier. Si vous avez 1000 points et que votre panier contient un article de 100 points, nous vous proposerons seulement les articles valant au plus 900 points.
+        ¤ Elle peut voir ses points de base en permanence (en haut à droite).
+        ¤ Elle peut consulter son panier (cliquer sur le bouton en forme de panier en haut à droite).
+        ¤ Elle peut supprimer des articles de son panier ou le valider et passer au paiement.
+
+        --- Si c'est votre anniversaire --- 
+        ¤ Une animation avec des confettis et un texte vous souhaitant bon anniversaire s'afficheront sur la page, et une nouvelle catégorie de cadeaux (spécial anniversaire) s'affichera.
+        ¤ Le pot gratuit appelé "Pot Spécial" ne peut être ajouté qu'une seule fois au panier.

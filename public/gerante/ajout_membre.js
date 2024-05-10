@@ -1,9 +1,10 @@
 $(document).ready (function () {
 
     $("#retour").click(function(event) {
-        window.location.href = '/loyalty-garden/gerante';
+        window.location.href = '/gerante';
     });
 
+    // forcer le nom et prénom sans caractères spéciaux
     $("#nom, #prenom").keyup(function() {
         let valeur = $(this).val();
         valeur = valeur.replace(/[^A-Za-z-]/g, '');
@@ -25,7 +26,7 @@ $(document).ready (function () {
     });
 
     $("#mdp").keyup(function() {
-        // interdire les vides dans le mot de passe
+        // interdire les espaces dans le mot de passe
         let valeur = $(this).val();
         valeur = valeur.replace(/\s/g, '');
         $(this).val(valeur);
@@ -57,6 +58,7 @@ $(document).ready (function () {
             }
         });
 
+        // Verification du format de l'email entrée
         let format_mail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
         if(!format_mail.test($("#email").val())) {
             ok = false;

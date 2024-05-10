@@ -40,11 +40,11 @@ $(document).ready (function () {
     });
 
     $("#retour").click(function() {
-        window.location.href = '/loyalty-garden/shopping';
+        window.location.href = '/shopping';
     });
 
     $("#fond_header").click(function() {
-        window.location.href = '/loyalty-garden/shopping';
+        window.location.href = '/shopping';
     });
     
 });

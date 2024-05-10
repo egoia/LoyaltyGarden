@@ -1,5 +1,6 @@
 $(document).ready (function () {
 
+    // forcer un nom sans caractères spéciaux
     $("#nom").keyup(function() {
         let valeur = $(this).val();
         valeur = valeur.replace(/[^A-Za-z- éàçêè'ô]/g, '');
@@ -11,9 +12,10 @@ $(document).ready (function () {
     });
 
     $("#retour").click(function(event) {
-        window.location.href = '/loyalty-garden/gerante';
+        window.location.href = '/gerante';
     });
 
+    // forcer un prix de type entier
     $("#prix").keyup(function() {
         let valeur = $(this).val();
         valeur = valeur.replace(/[^0-9]/g, '');
@@ -46,7 +48,6 @@ $(document).ready (function () {
    $("#send").on ("click", function(event) {
         event.preventDefault();
         let categorie = $("#categorie").val();
-        console.log("categorie : ", categorie);
         let nom = $("#nom").val().trim();
         let prix = $("#prix").val();
         let fic = $("#file")[0].files[0];
@@ -56,8 +57,8 @@ $(document).ready (function () {
         formData.append("prix", prix);
         formData.append("file", fic);
     
-        /* Ici, on utilise ajax pour mettre contentType et processData
-           à false pour s'assurer que les données sont correctement
+        /* Ici, on met contentType et processData à false pour 
+           s'assurer que les données sont correctement
            traitées et envoyées */
         $.ajax({
             url: "http://localhost:8080/loyalty-garden/gerante/ajout_article",

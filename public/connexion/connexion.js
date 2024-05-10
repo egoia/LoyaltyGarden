@@ -29,7 +29,7 @@ $(document).ready (function () {
         event.preventDefault();
         let email = $("#email").val();
         let mdp = $("#mdp").val();
-        $.post("http://localhost:8080/loyalty-garden/connexion", { 
+        $.post("http://localhost:8080/connexion", { 
             mdp: mdp, 
             email: email
             }, function(data) {
@@ -37,7 +37,7 @@ $(document).ready (function () {
                     $("p").hide();
                     $("#non_connecte").hide();
                     $("#connecte").show();
-                    window.location.href = '/loyalty-garden/shopping';
+                    window.location.href = '/shopping';
                 }
                 else {
                     $("p").show();

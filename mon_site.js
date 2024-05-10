@@ -1,5 +1,5 @@
 const v = require('./Visiteur');
-const mot_de_passe = "gerante";
+const mot_de_passe = "gerante"; //mdp de la gérante
 let gerante = false;
 let connecte = false;
 let client = -1;
@@ -12,6 +12,7 @@ async function run() {
     /* inclure les en-têtes CORS nécessaires dans 
     ses répnonses HTTP pour autoriser les requêtes cross-origin*/
     const cors = require('cors');
+    const path = require('path');
     const server = new express();
     server.use(express.json());
     server.use(express.urlencoded({extended:true}));
@@ -22,10 +23,11 @@ async function run() {
     }));
     const PORT = 8080;
 
-    const multer  = require('multer');
+    const multer  = require('multer'); // pour les fichiers
     const fs = require('fs');
     const upload = multer({dest : "public/shopping/produits/" });
 
+    // recherche d'un membre
     server.get("/loyalty-garden/gerante/search", async function(req, res) {
         if(gerante) {
             let prenom = req.query.prenom;
@@ -41,7 +43,8 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden/gerante", async function(req, res){
+    // page gérante
+    server.get("/gerante", async function(req, res){
         if (!gerante && !connecte) {
             res.sendFile("connexion_gerante.html", {root: 'public/gerante'});
         }
@@ -49,12 +52,11 @@ async function run() {
             res.sendFile("gerante.html", {root: 'public/gerante'});
         }
         else {
-            res.redirect("/loyalty-garden/shopping");
+            res.redirect("/shopping");
         }
     });
 
     server.post("/loyalty-garden/gerante", async function(req, res) {
-        
         let bool = req.body.mdp === mot_de_passe;
         if (bool) {
             gerante = true;
@@ -65,16 +67,17 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden", async function(req, res){
+    // accueil du site
+    server.get("/", async function(req, res){
         if(!connecte && !gerante) 
             res.sendFile("accueil.html", {root: 'public/accueil'});
         else if (connecte)
-            res.redirect("/loyalty-garden/shopping");
+            res.redirect("/shopping");
         else 
-            res.redirect("/loyalty-garden/gerante");
+            res.redirect("/gerante");
     });
 
-    server.post("/loyalty-garden/connexion", async function(req, res){
+    server.post("/connexion", async function(req, res){
         if(!connecte && !gerante) {
             let email = req.body.email;
             let mdp = req.body.mdp;
@@ -90,17 +93,19 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden/anniversaire", async function(req, res){
+    // vérifie si c'est l'anniversaire du client
+    server.get("/anniversaire", async function(req, res){
         let anniversaire = await v.anniversaire(client);
         res.json(anniversaire);
     });
 
-    server.get("/loyalty-garden/inscription", async function(req, res){
+    // Création d'un compte par la gérante
+    server.get("/inscription", async function(req, res){
         if(gerante){
             res.sendFile("ajout_membre.html", {root: 'public/gerante'});
         }
         else {
-            res.redirect("/loyalty-garden/shopping");
+            res.redirect("/shopping");
         }
     });
 
@@ -120,12 +125,13 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden/gerante/ajout_article", async function(req, res){
+    // Création et ajout d'un cadeau au catalogue
+    server.get("/gerante/ajout_article", async function(req, res){
         if(gerante){
             res.sendFile("ajout_article.html", {root: 'public/gerante'});
         }
-        else {
-            res.redirect("/loyalty-garden/shopping")
+        else{
+            res.redirect("/shopping")
         }
     });
 
@@ -157,7 +163,7 @@ async function run() {
         if(gerante) {
             let supprime = await v.suppProduit(req.body.id);
             if(supprime[1]) {
-                let cheminFichier = 'public/shopping/produits/'+supprime[0];
+                let cheminFichier = 'public'+supprime[0];
                 if (fs.existsSync(cheminFichier)) {
                     fs.unlinkSync(cheminFichier);
                 }
@@ -192,25 +198,25 @@ async function run() {
         }
     });
 
-    server.get("/loyalty-garden/connexion", async function(req, res){
+    server.get("/connexion", async function(req, res){
         if(!connecte && !gerante){
             res.sendFile("connexion.html", {root: 'public/connexion'});
         }
         else if (connecte) {
-            res.redirect("/loyalty-garden/shopping");
+            res.redirect("/shopping");
         }
         else {
-            res.redirect("/loyalty-garden/gerante");
+            res.redirect("/gerante");
         }
     });
 
-    server.get("/loyalty-garden/deconnexion", async function(req, res) {
+    server.get("/deconnexion", async function(req, res) {
         connecte = false;
         gerante = false;
         res.json(true);
     });
 
-    server.get("/loyalty-garden/shopping", async function(req, res){
+    server.get("/shopping", async function(req, res){
         if(connecte) {
             let pts = await v.pointsClient(client);
             let data = {
@@ -226,7 +232,7 @@ async function run() {
             res.render('shopping/shopping.ejs', data);
         }
         else {
-            res.redirect("/loyalty-garden");
+            res.redirect("/");
         }
     });
 
@@ -249,11 +255,11 @@ async function run() {
             res.status(200).end();
         }
         else {
-            res.redirect("/loyalty-garden");
+            res.redirect("/");
         }
     });
 
-    server.get("/loyalty-garden/panier", async function(req, res){
+    server.get("/panier", async function(req, res){
         if(connecte) {
             let data = {
                 panier : await v.panier(client),
@@ -281,7 +287,7 @@ async function run() {
             res.json(true);
         }
         else {
-            res.redirect("/loyalty-garden");
+            res.redirect("/");
         }
     });
 
